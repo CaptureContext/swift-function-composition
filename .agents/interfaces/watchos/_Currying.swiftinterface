@@ -1,0 +1,144 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.3.3 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)
+// swift-module-flags: -target arm64-apple-watchos6.0-simulator -enable-objc-interop -swift-version 6 -O -module-name _Currying -package-name swift_function_composition
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.3.3
+import Swift
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+@inlinable public func curry<A, B, C>(_ function: @escaping (A, B) -> C) -> (A) -> (B) -> C {
+	return { (a: A) -> (B) -> C in
+		{ (b: B) -> C in
+			function(a, b)
+		}
+	}
+}
+@inlinable public func curry<A, B, C, D>(_ function: @escaping (A, B, C) -> D) -> (A) -> (B) -> (C) -> D {
+	return { (a: A) -> (B) -> (C) -> D in
+		{ (b: B) -> (C) -> D in
+			{ (c: C) -> D in
+				function(a, b, c)
+			}
+		}
+	}
+}
+@inlinable public func curry<A, B, C, D, E>(_ function: @escaping (A, B, C, D) -> E) -> (A) -> (B) -> (C) -> (D) -> E {
+	return { (a: A) -> (B) -> (C) -> (D) -> E in
+		{ (b: B) -> (C) -> (D) -> E in
+			{ (c: C) -> (D) -> E in
+				{ (d: D) -> E in
+					function(a, b, c, d)
+				}
+			}
+		}
+	}
+}
+@inlinable public func curry<A, B, C, D, E, F>(_ function: @escaping (A, B, C, D, E) -> F) -> (A) -> (B) -> (C) -> (D) -> (E) -> F {
+	return { (a: A) -> (B) -> (C) -> (D) -> (E) -> F in
+		{ (b: B) -> (C) -> (D) -> (E) -> F in
+			{ (c: C) -> (D) -> (E) -> F in
+				{ (d: D) -> (E) -> F in
+					{ (e: E) -> F in
+						function(a, b, c, d, e)
+					}
+				}
+			}
+		}
+	}
+}
+@inlinable public func flip1<A, B, C>(_ f: @escaping (A) -> (B) -> C) -> (B) -> (A) -> C {
+	return { b in
+		{ a in f(a)(b) }
+	}
+}
+@inlinable public func flip1<A, B, C, D>(_ f: @escaping (A) -> (B) -> (C) -> D) -> (B) -> (A) -> (C) -> D {
+	return { b in
+		{ a in f(a)(b) }
+	}
+}
+@inlinable public func flip1<A, B, C, D, E>(_ f: @escaping (A) -> (B) -> (C) -> (D) -> E) -> (B) -> (A) -> (C) -> (D) -> E {
+	return { b in
+		{ a in f(a)(b) }
+	}
+}
+@inlinable public func flip1<A, B, C, D, E, F>(_ f: @escaping (A) -> (B) -> (C) -> (D) -> (E) -> F) -> (B) -> (A) -> (C) -> (D) -> (E) -> F {
+	return { b in
+		{ a in f(a)(b) }
+	}
+}
+@inlinable public func flip2<A, B, C, D>(_ f: @escaping (A) -> (B) -> (C) -> D) -> (A) -> (C) -> (B) -> D {
+	return { a in
+		{ c in
+			{ b in f(a)(b)(c) }
+		}
+	}
+}
+@inlinable public func flip2<A, B, C, D, E>(_ f: @escaping (A) -> (B) -> (C) -> (D) -> E) -> (A) -> (C) -> (B) -> (D) -> E {
+	return { a in
+		{ c in
+			{ b in f(a)(b)(c) }
+		}
+	}
+}
+@inlinable public func flip2<A, B, C, D, E, F>(_ f: @escaping (A) -> (B) -> (C) -> (D) -> (E) -> F) -> (A) -> (C) -> (B) -> (D) -> (E) -> F {
+	return { a in
+		{ c in
+			{ b in f(a)(b)(c) }
+		}
+	}
+}
+@inlinable public func flip3<A, B, C, D, E>(_ f: @escaping (A) -> (B) -> (C) -> (D) -> E) -> (A) -> (B) -> (D) -> (C) -> E {
+	return { a in
+		{ b in
+			{ d in
+				{ c in
+					f(a)(b)(c)(d)
+				}
+			}
+		}
+	}
+}
+@inlinable public func flip3<A, B, C, D, E, F>(_ f: @escaping (A) -> (B) -> (C) -> (D) -> (E) -> F) -> (A) -> (B) -> (D) -> (C) -> (E) -> F {
+	return { a in
+		{ b in
+			{ d in
+				{ c in
+					f(a)(b)(c)(d)
+				}
+			}
+		}
+	}
+}
+@inlinable public func flip4<A, B, C, D, E, F>(_ f: @escaping (A) -> (B) -> (C) -> (D) -> (E) -> F) -> (A) -> (B) -> (C) -> (E) -> (D) -> F {
+	return { a in
+		{ b in
+			{ c in
+				{ e in
+					{ d in
+						f(a)(b)(c)(d)(e)
+					}
+				}
+			}
+		}
+	}
+}
+@inlinable public func uncurry<A, B, C>(_ _f: @escaping (A) -> (B) -> C) -> (A, B) -> C {
+	return { a, b in
+		_f(a)(b)
+	}
+}
+@inlinable public func uncurry<A, B, C, D>(_ _f: @escaping (A) -> (B) -> (C) -> D) -> (A, B, C) -> D {
+	return { a, b, c in
+		_f(a)(b)(c)
+	}
+}
+@inlinable public func uncurry<A, B, C, D, E>(_ _f: @escaping (A) -> (B) -> (C) -> (D) -> E) -> (A, B, C, D) -> E {
+	return { a, b, c, d in
+		_f(a)(b)(c)(d)
+	}
+}
+@inlinable public func uncurry<A, B, C, D, E, F>(_ _f: @escaping (A) -> (B) -> (C) -> (D) -> (E) -> F) -> (A, B, C, D, E) -> F {
+	return { a, b, c, d, e in
+		_f(a)(b)(c)(d)(e)
+	}
+}
