@@ -1,0 +1,336 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.3.3 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)
+// swift-module-flags: -target arm64-apple-tvos13.0-simulator -enable-objc-interop -swift-version 6 -O -module-name NominalFunctionTypes -package-name swift_function_composition
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.3.3
+import ConcurrencyExtras
+@_exported import Either
+import Swift
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+public protocol AsyncFunction<Input, Output> : NominalFunctionTypes.AsyncThrowingFunction where Self.Failure == Swift.Never {
+  func run(with input: Self.Input) async throws(Self.Failure) -> Self.Output
+}
+extension NominalFunctionTypes.AsyncFunction {
+  @inlinable public func run(with input: Self.Input) async throws(Swift.Never) -> Self.Output {
+		return await run(with: input)
+	}
+}
+public struct AsyncFunc<Input, Output> : NominalFunctionTypes.AsyncFunction {
+  @usableFromInline
+  internal var call: (Input) async -> Output
+  public init(_ call: @escaping (Input) async -> Output)
+  @inlinable public init(_ f: any NominalFunctionTypes.AsyncFunction<Input, Output>) {
+		self.init(f.run)
+	}
+  @inlinable public func run(with input: Input) async -> Output {
+		return await call(input)
+	}
+  @inlinable public func callAsFunction(_ input: Input) async -> Output {
+		return await call(input)
+	}
+  public func uncheckedSendable() -> NominalFunctionTypes.SendableAsyncFunc<Input, Output>
+  public typealias Failure = Swift.Never
+}
+extension NominalFunctionTypes.AsyncFunc where Input == () {
+  @inlinable public func callAsFunction() async -> Output {
+		return await call(())
+	}
+}
+public protocol _MainActorAsyncFunction<Input, Output> : NominalFunctionTypes._MainActorAsyncThrowingFunction where Self.Failure == Swift.Never {
+  @_Concurrency.MainActor func run(with input: Self.Input) async throws(Self.Failure) -> Self.Output
+}
+public struct MainActorAsyncFunc<Input, Output> : NominalFunctionTypes._MainActorAsyncFunction, @_Concurrency.MainActor NominalFunctionTypes.AsyncFunction, Swift.Sendable {
+  @usableFromInline
+  internal var call: @_Concurrency.MainActor @Sendable (Input) async -> Output
+  public init(_ call: @escaping @_Concurrency.MainActor @Sendable (Input) async -> Output)
+  @inlinable public init(_ f: any NominalFunctionTypes._MainActorAsyncFunction<Input, Output> & Swift.Sendable) {
+		self.init(f.run)
+	}
+  @_Concurrency.MainActor @inlinable public func run(with input: Input) async -> Output {
+		await call(input)
+	}
+  @_Concurrency.MainActor @inlinable public func callAsFunction(_ input: Input) async -> Output {
+		return await call(input)
+	}
+  public typealias Failure = Swift.Never
+}
+extension NominalFunctionTypes.MainActorAsyncFunc where Input == () {
+  @_Concurrency.MainActor @inlinable public func callAsFunction() async -> Output {
+		return await call(())
+	}
+}
+public struct SendableAsyncFunc<Input, Output> : NominalFunctionTypes.AsyncFunction, Swift.Sendable {
+  @usableFromInline
+  internal var call: @Sendable (Input) async -> Output
+  public init(_ call: @escaping @Sendable (Input) async -> Output)
+  @inlinable public init(_ f: any NominalFunctionTypes.AsyncFunction<Input, Output> & Swift.Sendable) {
+		self.init(f.run)
+	}
+  @inlinable public func run(with input: Input) async -> Output {
+		return await call(input)
+	}
+  @inlinable public func callAsFunction(_ input: Input) async -> Output {
+		return await call(input)
+	}
+  public typealias Failure = Swift.Never
+}
+extension NominalFunctionTypes.SendableAsyncFunc where Input == () {
+  @inlinable public func callAsFunction() async -> Output {
+		return await call(())
+	}
+}
+extension NominalFunctionTypes.SendableAsyncFunc where Input : Swift.Sendable, Output : Swift.Sendable {
+  @inlinable public func mainActor() -> NominalFunctionTypes.MainActorAsyncFunc<Input, Output> {
+		MainActorAsyncFunc(call)
+	}
+}
+public protocol AsyncThrowingFunction<Input, Output, Failure> : NominalFunctionTypes._NominalFunctionType {
+  associatedtype Failure : Swift.Error
+  func run(with input: Self.Input) async throws(Self.Failure) -> Self.Output
+}
+public struct AsyncThrowingFunc<Input, Output, Failure> : NominalFunctionTypes.AsyncThrowingFunction where Failure : Swift.Error {
+  @usableFromInline
+  internal var call: (Input) async throws(Failure) -> Output
+  public init(_ call: @escaping (Input) async throws(Failure) -> Output)
+  @inlinable public init(_ f: any NominalFunctionTypes.AsyncThrowingFunction<Input, Output, Failure>) {
+		self.init(f.run)
+	}
+  @inlinable public func run(with input: Input) async throws(Failure) -> Output {
+		return try await call(input)
+	}
+  @inlinable public func callAsFunction(_ input: Input) async throws(Failure) -> Output {
+		return try await call(input)
+	}
+  public func uncheckedSendable() -> NominalFunctionTypes.SendableAsyncThrowingFunc<Input, Output, Failure>
+}
+extension NominalFunctionTypes.AsyncThrowingFunc where Input == () {
+  @inlinable public func callAsFunction() async throws(Failure) -> Output {
+		return try await call(())
+	}
+}
+public protocol _MainActorAsyncThrowingFunction<Input, Output, Failure> : NominalFunctionTypes._MainActorNominalFunctionTypeMarker {
+  associatedtype Failure : Swift.Error
+  @_Concurrency.MainActor func run(with input: Self.Input) async throws(Self.Failure) -> Self.Output
+}
+public struct MainActorAsyncThrowingFunc<Input, Output, Failure> : NominalFunctionTypes._MainActorAsyncThrowingFunction, @_Concurrency.MainActor NominalFunctionTypes.AsyncThrowingFunction, Swift.Sendable where Failure : Swift.Error {
+  @usableFromInline
+  internal var call: @_Concurrency.MainActor @Sendable (Input) async throws(Failure) -> Output
+  public init(_ call: @escaping @_Concurrency.MainActor @Sendable (Input) async throws(Failure) -> Output)
+  @inlinable public init(_ f: any NominalFunctionTypes._MainActorAsyncThrowingFunction<Input, Output, Failure> & Swift.Sendable) {
+		self.init(f.run)
+	}
+  @_Concurrency.MainActor @inlinable public func run(with input: Input) async throws(Failure) -> Output {
+		return try await call(input)
+	}
+  @_Concurrency.MainActor @inlinable public func callAsFunction(_ input: Input) async throws(Failure) -> Output {
+		return try await call(input)
+	}
+}
+extension NominalFunctionTypes.MainActorAsyncThrowingFunc where Input == () {
+  @_Concurrency.MainActor @inlinable public func callAsFunction() async throws(Failure) -> Output {
+		return try await call(())
+	}
+}
+public struct SendableAsyncThrowingFunc<Input, Output, Failure> : NominalFunctionTypes.AsyncThrowingFunction, Swift.Sendable where Failure : Swift.Error {
+  @usableFromInline
+  internal var call: @Sendable (Input) async throws(Failure) -> Output
+  public init(_ call: @escaping @Sendable (Input) async throws(Failure) -> Output)
+  @inlinable public init(_ f: any NominalFunctionTypes.AsyncThrowingFunction<Input, Output, Failure> & Swift.Sendable) {
+		self.init(f.run)
+	}
+  @inlinable public func run(with input: Input) async throws(Failure) -> Output {
+		return try await call(input)
+	}
+  @inlinable public func callAsFunction(_ input: Input) async throws(Failure) -> Output {
+		return try await call(input)
+	}
+}
+extension NominalFunctionTypes.SendableAsyncThrowingFunc where Input == () {
+  @inlinable public func callAsFunction() async throws(Failure) -> Output {
+		return try await call(())
+	}
+}
+extension NominalFunctionTypes.SendableAsyncThrowingFunc where Input : Swift.Sendable, Output : Swift.Sendable {
+  @inlinable public func mainActor() -> NominalFunctionTypes.MainActorAsyncThrowingFunc<Input, Output, Failure> {
+		MainActorAsyncThrowingFunc(call)
+	}
+}
+public protocol _MainActorSyncFunction<Input, Output> : NominalFunctionTypes._MainActorAsyncFunction, NominalFunctionTypes._MainActorSyncThrowingFunction {
+  @_Concurrency.MainActor func run(with input: Self.Input) -> Self.Output
+}
+public struct MainActorSyncFunc<Input, Output> : NominalFunctionTypes._MainActorSyncFunction, @_Concurrency.MainActor NominalFunctionTypes.SyncFunction, Swift.Sendable {
+  @usableFromInline
+  internal var call: @_Concurrency.MainActor @Sendable (Input) -> Output
+  public init(_ call: @escaping @_Concurrency.MainActor @Sendable (Input) -> Output)
+  @inlinable public init(_ f: any NominalFunctionTypes._MainActorSyncFunction<Input, Output> & Swift.Sendable) {
+		self.init(f.run)
+	}
+  @_Concurrency.MainActor @inlinable public func run(with input: Input) -> Output {
+		return call(input)
+	}
+  @_Concurrency.MainActor @inlinable public func callAsFunction(_ input: Input) -> Output {
+		return call(input)
+	}
+  public typealias Failure = Swift.Never
+}
+extension NominalFunctionTypes.MainActorSyncFunc where Input == () {
+  @_Concurrency.MainActor @inlinable public func callAsFunction() -> Output {
+		return call(())
+	}
+}
+public struct SendableSyncFunc<Input, Output> : NominalFunctionTypes.SyncFunction, Swift.Sendable {
+  @usableFromInline
+  internal var call: @Sendable (Input) -> Output
+  public init(_ call: @escaping @Sendable (Input) -> Output)
+  @inlinable public init(_ f: any NominalFunctionTypes.SyncFunction<Input, Output> & Swift.Sendable) {
+		self.init(f.run)
+	}
+  @inlinable public func run(with input: Input) -> Output {
+		return call(input)
+	}
+  @inlinable public func callAsFunction(_ input: Input) -> Output {
+		return call(input)
+	}
+  public typealias Failure = Swift.Never
+}
+extension NominalFunctionTypes.SendableSyncFunc where Input == () {
+  @inlinable public func callAsFunction() -> Output {
+		return call(())
+	}
+}
+extension NominalFunctionTypes.SendableSyncFunc where Input : Swift.Sendable, Output : Swift.Sendable {
+  @inlinable public func mainActor() -> NominalFunctionTypes.MainActorSyncFunc<Input, Output> {
+		MainActorSyncFunc(call)
+	}
+}
+public protocol SyncFunction<Input, Output> : NominalFunctionTypes.AsyncFunction, NominalFunctionTypes.SyncThrowingFunction {
+  func run(with input: Self.Input) -> Self.Output
+}
+extension NominalFunctionTypes.SyncFunction {
+  @inlinable public func syncRun(with input: Self.Input) -> Self.Output {
+		return run(with: input)
+	}
+  @inlinable public func run(with input: Self.Input) async -> Self.Output {
+		return syncRun(with: input)
+	}
+  @inlinable public func run(with input: Self.Input) throws(Self.Failure) -> Self.Output {
+		return run(with: input)
+	}
+}
+public struct SyncFunc<Input, Output> : NominalFunctionTypes.SyncFunction {
+  @usableFromInline
+  internal var call: (Input) -> Output
+  public init(_ call: @escaping (Input) -> Output)
+  @inlinable public init(_ f: any NominalFunctionTypes.SyncFunction<Input, Output>) {
+		self.init(f.run)
+	}
+  @inlinable public func run(with input: Input) -> Output {
+		return call(input)
+	}
+  @inlinable public func callAsFunction(_ input: Input) -> Output {
+		return call(input)
+	}
+  public func uncheckedSendable() -> NominalFunctionTypes.SendableSyncFunc<Input, Output>
+  public typealias Failure = Swift.Never
+}
+extension NominalFunctionTypes.SyncFunc where Input == () {
+  @inlinable public func callAsFunction() -> Output {
+		return call(())
+	}
+}
+public protocol _MainActorSyncThrowingFunction<Input, Output, Failure> : NominalFunctionTypes._MainActorAsyncThrowingFunction {
+  @_Concurrency.MainActor func run(with input: Self.Input) throws(Self.Failure) -> Self.Output
+}
+public struct MainActorSyncThrowingFunc<Input, Output, Failure> : NominalFunctionTypes._MainActorSyncThrowingFunction, @_Concurrency.MainActor NominalFunctionTypes.SyncThrowingFunction, Swift.Sendable where Failure : Swift.Error {
+  @usableFromInline
+  internal var call: @_Concurrency.MainActor @Sendable (Input) throws(Failure) -> Output
+  public init(_ call: @escaping @_Concurrency.MainActor @Sendable (Input) throws(Failure) -> Output)
+  @inlinable public init(_ f: any NominalFunctionTypes._MainActorSyncThrowingFunction<Input, Output, Failure> & Swift.Sendable) {
+		self.init(f.run)
+	}
+  @_Concurrency.MainActor @inlinable public func run(with input: Input) throws(Failure) -> Output {
+		return try call(input)
+	}
+  @_Concurrency.MainActor @inlinable public func callAsFunction(_ input: Input) async throws(Failure) -> Output {
+		return try call(input)
+	}
+}
+extension NominalFunctionTypes.MainActorSyncThrowingFunc where Input == () {
+  @_Concurrency.MainActor @inlinable public func callAsFunction() throws(Failure) -> Output {
+		return try call(())
+	}
+}
+public struct SendableSyncThrowingFunc<Input, Output, Failure> : NominalFunctionTypes.SyncThrowingFunction, Swift.Sendable where Failure : Swift.Error {
+  @usableFromInline
+  internal var call: @Sendable (Input) throws(Failure) -> Output
+  public init(_ call: @escaping @Sendable (Input) throws(Failure) -> Output)
+  @inlinable public init(_ f: any NominalFunctionTypes.SyncThrowingFunction<Input, Output, Failure> & Swift.Sendable) {
+		self.init(f.run)
+	}
+  @inlinable public func run(with input: Input) throws(Failure) -> Output {
+		return try call(input)
+	}
+  @inlinable public func callAsFunction(_ input: Input) throws(Failure) -> Output {
+		return try call(input)
+	}
+}
+extension NominalFunctionTypes.SendableSyncThrowingFunc where Input == () {
+  @inlinable public func callAsFunction() throws(Failure) -> Output {
+		return try call(())
+	}
+}
+extension NominalFunctionTypes.SendableSyncThrowingFunc where Input : Swift.Sendable, Output : Swift.Sendable {
+  @inlinable public func mainActor() -> NominalFunctionTypes.MainActorSyncThrowingFunc<Input, Output, Failure> {
+		MainActorSyncThrowingFunc(call)
+	}
+}
+public protocol SyncThrowingFunction<Input, Output, Failure> : NominalFunctionTypes.AsyncThrowingFunction {
+  func run(with input: Self.Input) throws(Self.Failure) -> Self.Output
+}
+extension NominalFunctionTypes.SyncThrowingFunction {
+  @inlinable public func syncRun(with input: Self.Input) throws(Self.Failure) -> Self.Output {
+		return try run(with: input)
+	}
+  @inlinable public func run(with input: Self.Input) async throws(Self.Failure) -> Self.Output {
+		return try syncRun(with: input)
+	}
+}
+public struct SyncThrowingFunc<Input, Output, Failure> : NominalFunctionTypes.SyncThrowingFunction where Failure : Swift.Error {
+  @usableFromInline
+  internal var call: (Input) throws(Failure) -> Output
+  public init(_ call: @escaping (Input) throws(Failure) -> Output)
+  @inlinable public init(_ f: any NominalFunctionTypes.SyncThrowingFunction<Input, Output, Failure>) {
+		self.init(f.run)
+	}
+  @inlinable public func run(with input: Input) throws(Failure) -> Output {
+		return try call(input)
+	}
+  @inlinable public func callAsFunction(_ input: Input) throws(Failure) -> Output {
+		return try call(input)
+	}
+  public func uncheckedSendable() -> NominalFunctionTypes.SendableSyncThrowingFunc<Input, Output, Failure>
+}
+extension NominalFunctionTypes.SyncThrowingFunc where Input == () {
+  @inlinable public func callAsFunction() throws(Failure) -> Output {
+		return try call(())
+	}
+}
+public protocol _AnyNominalFunctionType {
+}
+public protocol _NominalFunctionType<Input, Output> : NominalFunctionTypes._AnyNominalFunctionType {
+  associatedtype Input
+  associatedtype Output
+}
+public protocol _MainActorNominalFunctionTypeMarker<Input, Output> {
+  associatedtype Input
+  associatedtype Output
+}
+extension NominalFunctionTypes.MainActorAsyncFunc : NominalFunctionTypes._MainActorNominalFunctionTypeMarker {
+}
+extension NominalFunctionTypes.MainActorAsyncThrowingFunc : NominalFunctionTypes._MainActorNominalFunctionTypeMarker {
+}
+extension NominalFunctionTypes.MainActorSyncFunc : NominalFunctionTypes._MainActorNominalFunctionTypeMarker {
+}
+extension NominalFunctionTypes.MainActorSyncThrowingFunc : NominalFunctionTypes._MainActorNominalFunctionTypeMarker {
+}

@@ -1,0 +1,934 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.3.3 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)
+// swift-module-flags: -target arm64-apple-tvos13.0-simulator -enable-objc-interop -swift-version 6 -O -module-name NominalFunctionTypesCompositionFunctions -package-name swift_function_composition
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.3.3
+import Either
+import NominalFunctionTypes
+import Swift
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+@inlinable public func compose<F1, F0>(_ f1: F1, _ f0: F0) -> NominalFunctionTypes.MainActorAsyncThrowingFunc<F0.Input, F1.Output, Either.Either<F0.Failure, F1.Failure>> where F1 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F0 : Swift.Sendable, F1.Input == F0.Output {
+	MainActorAsyncThrowingFunc { (input: F0.Input) async throws(Either<F0.Failure, F1.Failure>) -> F1.Output in
+		do {
+			let partialResult = try await f0.run(with: input)
+			do {
+				return try await f1.run(with: partialResult)
+			} catch {
+				throw Either<F0.Failure, F1.Failure>.right(error as! F1.Failure)
+			}
+		} catch {
+			throw Either<F0.Failure, F1.Failure>.left(error as! F0.Failure)
+		}
+	}
+}
+@inlinable public func compose<F1, F0>(_ f1: F1, _ f0: F0) -> NominalFunctionTypes.MainActorAsyncThrowingFunc<F0.Input, F1.Output, F1.Failure> where F1 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F0 : Swift.Sendable, F1.Failure == F0.Failure, F1.Input == F0.Output {
+	MainActorAsyncThrowingFunc { (input: F0.Input) async throws(F0.Failure) -> F1.Output in
+		do {
+			let partialResult = try await f0.run(with: input)
+			do {
+				return try await f1.run(with: partialResult)
+			} catch {
+				throw error as! F1.Failure
+			}
+		} catch {
+			throw error as! F0.Failure
+		}
+	}
+}
+@inlinable public func compose<F1, F0>(_ f1: F1, _ f0: F0) -> NominalFunctionTypes.MainActorAsyncThrowingFunc<F0.Input, F1.Output, Either.Either<F0.Failure, F1.Failure>> where F1 : NominalFunctionTypes.AsyncThrowingFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F0 : Swift.Sendable, F1.Input : Swift.Sendable, F1.Input == F0.Output {
+	MainActorAsyncThrowingFunc { (input: F0.Input) async throws(Either<F0.Failure, F1.Failure>) -> F1.Output in
+		do {
+			let partialResult = try await f0.run(with: input)
+			do {
+				return try await f1.run(with: partialResult)
+			} catch {
+				throw Either<F0.Failure, F1.Failure>.right(error as! F1.Failure)
+			}
+		} catch {
+			throw Either<F0.Failure, F1.Failure>.left(error as! F0.Failure)
+		}
+	}
+}
+@inlinable public func compose<F1, F0>(_ f1: F1, _ f0: F0) -> NominalFunctionTypes.MainActorAsyncThrowingFunc<F0.Input, F1.Output, F1.Failure> where F1 : NominalFunctionTypes.AsyncThrowingFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F0 : Swift.Sendable, F1.Failure == F0.Failure, F1.Input : Swift.Sendable, F1.Input == F0.Output {
+	MainActorAsyncThrowingFunc { (input: F0.Input) async throws(F0.Failure) -> F1.Output in
+		do {
+			let partialResult = try await f0.run(with: input)
+			do {
+				return try await f1.run(with: partialResult)
+			} catch {
+				throw error as! F1.Failure
+			}
+		} catch {
+			throw error as! F0.Failure
+		}
+	}
+}
+@inlinable public func compose<F1, F0>(_ f1: F1, _ f0: F0) -> NominalFunctionTypes.MainActorAsyncThrowingFunc<F0.Input, F1.Output, Either.Either<F0.Failure, F1.Failure>> where F1 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes.AsyncThrowingFunction, F0 : Swift.Sendable, F1.Input == F0.Output, F0.Input : Swift.Sendable {
+	MainActorAsyncThrowingFunc { (input: F0.Input) async throws(Either<F0.Failure, F1.Failure>) -> F1.Output in
+		do {
+			let partialResult = try await f0.run(with: input)
+			do {
+				return try await f1.run(with: partialResult)
+			} catch {
+				throw Either<F0.Failure, F1.Failure>.right(error as! F1.Failure)
+			}
+		} catch {
+			throw Either<F0.Failure, F1.Failure>.left(error as! F0.Failure)
+		}
+	}
+}
+@inlinable public func compose<F1, F0>(_ f1: F1, _ f0: F0) -> NominalFunctionTypes.MainActorAsyncThrowingFunc<F0.Input, F1.Output, F1.Failure> where F1 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes.AsyncThrowingFunction, F0 : Swift.Sendable, F1.Failure == F0.Failure, F1.Input == F0.Output, F0.Input : Swift.Sendable {
+	MainActorAsyncThrowingFunc { (input: F0.Input) async throws(F0.Failure) -> F1.Output in
+		do {
+			let partialResult = try await f0.run(with: input)
+			do {
+				return try await f1.run(with: partialResult)
+			} catch {
+				throw error as! F1.Failure
+			}
+		} catch {
+			throw error as! F0.Failure
+		}
+	}
+}
+@_disfavoredOverload @inlinable public func compose<F2, F1, F0>(_ f2: F2, _ f1: F1, _ f0: F0) -> NominalFunctionTypes.MainActorAsyncThrowingFunc<F0.Input, F2.Output, Either.Either<Either.Either<F0.Failure, F1.Failure>, F2.Failure>> where F2 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F2 : Swift.Sendable, F1 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F0 : Swift.Sendable, F2.Input == F1.Output, F1.Input == F0.Output {
+	compose(f2, compose(f1, f0))
+}
+@_disfavoredOverload @inlinable public func compose<F2, F1, F0>(_ f2: F2, _ f1: F1, _ f0: F0) -> NominalFunctionTypes.MainActorAsyncThrowingFunc<F0.Input, F2.Output, F2.Failure> where F2 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F2 : Swift.Sendable, F1 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F0 : Swift.Sendable, F2.Failure == F1.Failure, F2.Input == F1.Output, F1.Failure == F0.Failure, F1.Input == F0.Output {
+	compose(f2, compose(f1, f0))
+}
+@_disfavoredOverload @inlinable public func compose<F3, F2, F1, F0>(_ f3: F3, _ f2: F2, _ f1: F1, _ f0: F0) -> NominalFunctionTypes.MainActorAsyncThrowingFunc<F0.Input, F3.Output, Either.Either<Either.Either<F0.Failure, F1.Failure>, Either.Either<F2.Failure, F3.Failure>>> where F3 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F3 : Swift.Sendable, F2 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F2 : Swift.Sendable, F1 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F0 : Swift.Sendable, F3.Input == F2.Output, F2.Input == F1.Output, F1.Input == F0.Output {
+	compose(compose(f3, f2), compose(f1, f0))
+}
+@_disfavoredOverload @inlinable public func compose<F3, F2, F1, F0>(_ f3: F3, _ f2: F2, _ f1: F1, _ f0: F0) -> NominalFunctionTypes.MainActorAsyncThrowingFunc<F0.Input, F3.Output, F3.Failure> where F3 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F3 : Swift.Sendable, F2 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F2 : Swift.Sendable, F1 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F0 : Swift.Sendable, F3.Failure == F2.Failure, F3.Input == F2.Output, F2.Failure == F1.Failure, F2.Input == F1.Output, F1.Failure == F0.Failure, F1.Input == F0.Output {
+	compose(compose(f3, f2), compose(f1, f0))
+}
+@inlinable public func compose<F1, F0>(_ f1: F1, _ f0: F0) -> NominalFunctionTypes.MainActorSyncThrowingFunc<F0.Input, F1.Output, Either.Either<F0.Failure, F1.Failure>> where F1 : NominalFunctionTypes._MainActorSyncThrowingFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes._MainActorSyncThrowingFunction, F0 : Swift.Sendable, F1.Input == F0.Output {
+	MainActorSyncThrowingFunc { (input: F0.Input) throws(Either<F0.Failure, F1.Failure>) -> F1.Output in
+		do {
+			let partialResult = try f0.run(with: input)
+			do {
+				return try f1.run(with: partialResult)
+			} catch {
+				throw Either<F0.Failure, F1.Failure>.right(error as! F1.Failure)
+			}
+		} catch {
+			throw Either<F0.Failure, F1.Failure>.left(error as! F0.Failure)
+		}
+	}
+}
+@inlinable public func compose<F1, F0>(_ f1: F1, _ f0: F0) -> NominalFunctionTypes.MainActorSyncThrowingFunc<F0.Input, F1.Output, F1.Failure> where F1 : NominalFunctionTypes._MainActorSyncThrowingFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes._MainActorSyncThrowingFunction, F0 : Swift.Sendable, F1.Failure == F0.Failure, F1.Input == F0.Output {
+	MainActorSyncThrowingFunc { (input: F0.Input) throws(F0.Failure) -> F1.Output in
+		do {
+			let partialResult = try f0.run(with: input)
+			do {
+				return try f1.run(with: partialResult)
+			} catch {
+				throw error as! F1.Failure
+			}
+		} catch {
+			throw error as! F0.Failure
+		}
+	}
+}
+@inlinable public func compose<F1, F0>(_ f1: F1, _ f0: F0) -> NominalFunctionTypes.MainActorSyncThrowingFunc<F0.Input, F1.Output, Either.Either<F0.Failure, F1.Failure>> where F1 : NominalFunctionTypes.SyncThrowingFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes._MainActorSyncThrowingFunction, F0 : Swift.Sendable, F1.Input : Swift.Sendable, F1.Input == F0.Output {
+	MainActorSyncThrowingFunc { (input: F0.Input) throws(Either<F0.Failure, F1.Failure>) -> F1.Output in
+		do {
+			let partialResult = try f0.run(with: input)
+			do {
+				return try f1.run(with: partialResult)
+			} catch {
+				throw Either<F0.Failure, F1.Failure>.right(error as! F1.Failure)
+			}
+		} catch {
+			throw Either<F0.Failure, F1.Failure>.left(error as! F0.Failure)
+		}
+	}
+}
+@inlinable public func compose<F1, F0>(_ f1: F1, _ f0: F0) -> NominalFunctionTypes.MainActorSyncThrowingFunc<F0.Input, F1.Output, F1.Failure> where F1 : NominalFunctionTypes.SyncThrowingFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes._MainActorSyncThrowingFunction, F0 : Swift.Sendable, F1.Failure == F0.Failure, F1.Input : Swift.Sendable, F1.Input == F0.Output {
+	MainActorSyncThrowingFunc { (input: F0.Input) throws(F0.Failure) -> F1.Output in
+		do {
+			let partialResult = try f0.run(with: input)
+			do {
+				return try f1.run(with: partialResult)
+			} catch {
+				throw error as! F1.Failure
+			}
+		} catch {
+			throw error as! F0.Failure
+		}
+	}
+}
+@inlinable public func compose<F1, F0>(_ f1: F1, _ f0: F0) -> NominalFunctionTypes.MainActorSyncThrowingFunc<F0.Input, F1.Output, Either.Either<F0.Failure, F1.Failure>> where F1 : NominalFunctionTypes._MainActorSyncThrowingFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes.SyncThrowingFunction, F0 : Swift.Sendable, F1.Input == F0.Output, F0.Input : Swift.Sendable {
+	MainActorSyncThrowingFunc { (input: F0.Input) throws(Either<F0.Failure, F1.Failure>) -> F1.Output in
+		do {
+			let partialResult = try f0.run(with: input)
+			do {
+				return try f1.run(with: partialResult)
+			} catch {
+				throw Either<F0.Failure, F1.Failure>.right(error as! F1.Failure)
+			}
+		} catch {
+			throw Either<F0.Failure, F1.Failure>.left(error as! F0.Failure)
+		}
+	}
+}
+@inlinable public func compose<F1, F0>(_ f1: F1, _ f0: F0) -> NominalFunctionTypes.MainActorSyncThrowingFunc<F0.Input, F1.Output, F1.Failure> where F1 : NominalFunctionTypes._MainActorSyncThrowingFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes.SyncThrowingFunction, F0 : Swift.Sendable, F1.Failure == F0.Failure, F1.Input == F0.Output, F0.Input : Swift.Sendable {
+	MainActorSyncThrowingFunc { (input: F0.Input) throws(F0.Failure) -> F1.Output in
+		do {
+			let partialResult = try f0.run(with: input)
+			do {
+				return try f1.run(with: partialResult)
+			} catch {
+				throw error as! F1.Failure
+			}
+		} catch {
+			throw error as! F0.Failure
+		}
+	}
+}
+@_disfavoredOverload @inlinable public func compose<F2, F1, F0>(_ f2: F2, _ f1: F1, _ f0: F0) -> NominalFunctionTypes.MainActorSyncThrowingFunc<F0.Input, F2.Output, Either.Either<Either.Either<F0.Failure, F1.Failure>, F2.Failure>> where F2 : NominalFunctionTypes._MainActorSyncThrowingFunction, F2 : Swift.Sendable, F1 : NominalFunctionTypes._MainActorSyncThrowingFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes._MainActorSyncThrowingFunction, F0 : Swift.Sendable, F2.Input == F1.Output, F1.Input == F0.Output {
+	compose(f2, compose(f1, f0))
+}
+@_disfavoredOverload @inlinable public func compose<F2, F1, F0>(_ f2: F2, _ f1: F1, _ f0: F0) -> NominalFunctionTypes.MainActorSyncThrowingFunc<F0.Input, F2.Output, F2.Failure> where F2 : NominalFunctionTypes._MainActorSyncThrowingFunction, F2 : Swift.Sendable, F1 : NominalFunctionTypes._MainActorSyncThrowingFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes._MainActorSyncThrowingFunction, F0 : Swift.Sendable, F2.Failure == F1.Failure, F2.Input == F1.Output, F1.Failure == F0.Failure, F1.Input == F0.Output {
+	compose(f2, compose(f1, f0))
+}
+@_disfavoredOverload @inlinable public func compose<F3, F2, F1, F0>(_ f3: F3, _ f2: F2, _ f1: F1, _ f0: F0) -> NominalFunctionTypes.MainActorSyncThrowingFunc<F0.Input, F3.Output, Either.Either<Either.Either<F0.Failure, F1.Failure>, Either.Either<F2.Failure, F3.Failure>>> where F3 : NominalFunctionTypes._MainActorSyncThrowingFunction, F3 : Swift.Sendable, F2 : NominalFunctionTypes._MainActorSyncThrowingFunction, F2 : Swift.Sendable, F1 : NominalFunctionTypes._MainActorSyncThrowingFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes._MainActorSyncThrowingFunction, F0 : Swift.Sendable, F3.Input == F2.Output, F2.Input == F1.Output, F1.Input == F0.Output {
+	compose(compose(f3, f2), compose(f1, f0))
+}
+@_disfavoredOverload @inlinable public func compose<F3, F2, F1, F0>(_ f3: F3, _ f2: F2, _ f1: F1, _ f0: F0) -> NominalFunctionTypes.MainActorSyncThrowingFunc<F0.Input, F3.Output, F3.Failure> where F3 : NominalFunctionTypes._MainActorSyncThrowingFunction, F3 : Swift.Sendable, F2 : NominalFunctionTypes._MainActorSyncThrowingFunction, F2 : Swift.Sendable, F1 : NominalFunctionTypes._MainActorSyncThrowingFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes._MainActorSyncThrowingFunction, F0 : Swift.Sendable, F3.Failure == F2.Failure, F3.Input == F2.Output, F2.Failure == F1.Failure, F2.Input == F1.Output, F1.Failure == F0.Failure, F1.Input == F0.Output {
+	compose(compose(f3, f2), compose(f1, f0))
+}
+@inlinable public func compose<F1, F0>(_ f1: F1, _ f0: F0) -> NominalFunctionTypes.MainActorAsyncFunc<F0.Input, F1.Output> where F1 : NominalFunctionTypes._MainActorAsyncFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes._MainActorAsyncFunction, F0 : Swift.Sendable, F1.Input == F0.Output {
+	MainActorAsyncFunc { (input: F0.Input) async -> F1.Output in
+		await f1.run(with:f0.run(with: input))
+	}
+}
+@inlinable public func compose<F1, F0>(_ f1: F1, _ f0: F0) -> NominalFunctionTypes.MainActorAsyncFunc<F0.Input, F1.Output> where F1 : NominalFunctionTypes.AsyncFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes._MainActorAsyncFunction, F0 : Swift.Sendable, F1.Input == F0.Output, F0.Input : Swift.Sendable {
+	MainActorAsyncFunc { (input: F0.Input) async -> F1.Output in
+		await f1.run(with:f0.run(with: input))
+	}
+}
+@inlinable public func compose<F1, F0>(_ f1: F1, _ f0: F0) -> NominalFunctionTypes.MainActorAsyncFunc<F0.Input, F1.Output> where F1 : NominalFunctionTypes._MainActorAsyncFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes.AsyncFunction, F0 : Swift.Sendable, F1.Input == F0.Output, F0.Input : Swift.Sendable {
+	MainActorAsyncFunc { (input: F0.Input) async -> F1.Output in
+		await f1.run(with: f0.run(with: input))
+	}
+}
+@_disfavoredOverload @inlinable public func compose<F2, F1, F0>(_ f2: F2, _ f1: F1, _ f0: F0) -> NominalFunctionTypes.MainActorAsyncFunc<F0.Input, F2.Output> where F2 : NominalFunctionTypes._MainActorAsyncFunction, F2 : Swift.Sendable, F1 : NominalFunctionTypes._MainActorAsyncFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes._MainActorAsyncFunction, F0 : Swift.Sendable, F2.Input == F1.Output, F1.Input == F0.Output {
+	MainActorAsyncFunc { (input: F0.Input) async -> F2.Output in
+		await f2.run(with: f1.run(with: f0.run(with: input)))
+	}
+}
+@_disfavoredOverload @inlinable public func compose<F3, F2, F1, F0>(_ f3: F3, _ f2: F2, _ f1: F1, _ f0: F0) -> NominalFunctionTypes.MainActorAsyncFunc<F0.Input, F3.Output> where F3 : NominalFunctionTypes._MainActorAsyncFunction, F3 : Swift.Sendable, F2 : NominalFunctionTypes._MainActorAsyncFunction, F2 : Swift.Sendable, F1 : NominalFunctionTypes._MainActorAsyncFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes._MainActorAsyncFunction, F0 : Swift.Sendable, F3.Input == F2.Output, F2.Input == F1.Output, F1.Input == F0.Output {
+	MainActorAsyncFunc { (input: F0.Input) async -> F3.Output in
+		await f3.run(with: f2.run(with: f1.run(with: f0.run(with: input))))
+	}
+}
+@inlinable public func compose<F1, F0>(_ f1: F1, _ f0: F0) -> NominalFunctionTypes.MainActorSyncFunc<F0.Input, F1.Output> where F1 : NominalFunctionTypes._MainActorSyncFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes._MainActorSyncFunction, F0 : Swift.Sendable, F1.Input == F0.Output {
+	MainActorSyncFunc { (input: F0.Input) -> F1.Output in
+		f1.run(with:f0.run(with: input))
+	}
+}
+@inlinable public func compose<F1, F0>(_ f1: F1, _ f0: F0) -> NominalFunctionTypes.MainActorSyncFunc<F0.Input, F1.Output> where F1 : NominalFunctionTypes.SyncFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes._MainActorSyncFunction, F0 : Swift.Sendable, F1.Input == F0.Output, F0.Input : Swift.Sendable {
+	MainActorSyncFunc { (input: F0.Input) -> F1.Output in
+		f1.run(with:f0.run(with: input))
+	}
+}
+@inlinable public func compose<F1, F0>(_ f1: F1, _ f0: F0) -> NominalFunctionTypes.MainActorSyncFunc<F0.Input, F1.Output> where F1 : NominalFunctionTypes._MainActorSyncFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes.SyncFunction, F0 : Swift.Sendable, F1.Input == F0.Output, F0.Input : Swift.Sendable {
+	MainActorSyncFunc { (input: F0.Input) -> F1.Output in
+		f1.run(with: f0.run(with: input))
+	}
+}
+@_disfavoredOverload @inlinable public func compose<F2, F1, F0>(_ f2: F2, _ f1: F1, _ f0: F0) -> NominalFunctionTypes.MainActorSyncFunc<F0.Input, F2.Output> where F2 : NominalFunctionTypes._MainActorSyncFunction, F2 : Swift.Sendable, F1 : NominalFunctionTypes._MainActorSyncFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes._MainActorSyncFunction, F0 : Swift.Sendable, F2.Input == F1.Output, F1.Input == F0.Output {
+	MainActorSyncFunc { (input: F0.Input) -> F2.Output in
+		f2.run(with: f1.run(with: f0.run(with: input)))
+	}
+}
+@_disfavoredOverload @inlinable public func compose<F3, F2, F1, F0>(_ f3: F3, _ f2: F2, _ f1: F1, _ f0: F0) -> NominalFunctionTypes.MainActorSyncFunc<F0.Input, F3.Output> where F3 : NominalFunctionTypes._MainActorSyncFunction, F3 : Swift.Sendable, F2 : NominalFunctionTypes._MainActorSyncFunction, F2 : Swift.Sendable, F1 : NominalFunctionTypes._MainActorSyncFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes._MainActorSyncFunction, F0 : Swift.Sendable, F3.Input == F2.Output, F2.Input == F1.Output, F1.Input == F0.Output {
+	MainActorSyncFunc { (input: F0.Input) -> F3.Output in
+		f3.run(with: f2.run(with: f1.run(with: f0.run(with: input))))
+	}
+}
+@_disfavoredOverload @inlinable public func compose<F1, F0>(_ f1: F1, _ f0: F0) -> NominalFunctionTypes.SendableAsyncThrowingFunc<F0.Input, F1.Output, Either.Either<F0.Failure, F1.Failure>> where F1 : NominalFunctionTypes.AsyncThrowingFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes.AsyncThrowingFunction, F0 : Swift.Sendable, F1.Input == F0.Output {
+	SendableAsyncThrowingFunc { (input: F0.Input) async throws(Either<F0.Failure, F1.Failure>) -> F1.Output in
+		do {
+			let partialResult = try await f0.run(with: input)
+			do {
+				return try await f1.run(with: partialResult)
+			} catch {
+				throw Either<F0.Failure, F1.Failure>.right(error as! F1.Failure)
+			}
+		} catch {
+			throw Either<F0.Failure, F1.Failure>.left(error as! F0.Failure)
+		}
+	}
+}
+@_disfavoredOverload @inlinable public func compose<F1, F0>(_ f1: F1, _ f0: F0) -> NominalFunctionTypes.SendableAsyncThrowingFunc<F0.Input, F1.Output, F1.Failure> where F1 : NominalFunctionTypes.AsyncThrowingFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes.AsyncThrowingFunction, F0 : Swift.Sendable, F1.Failure == F0.Failure, F1.Input == F0.Output {
+	SendableAsyncThrowingFunc { (input: F0.Input) async throws(F0.Failure) -> F1.Output in
+		do {
+			let partialResult = try await f0.run(with: input)
+			do {
+				return try await f1.run(with: partialResult)
+			} catch {
+				throw error as! F1.Failure
+			}
+		} catch {
+			throw error as! F0.Failure
+		}
+	}
+}
+@_disfavoredOverload @inlinable public func compose<F2, F1, F0>(_ f2: F2, _ f1: F1, _ f0: F0) -> NominalFunctionTypes.SendableAsyncThrowingFunc<F0.Input, F2.Output, Either.Either<Either.Either<F0.Failure, F1.Failure>, F2.Failure>> where F2 : NominalFunctionTypes.AsyncThrowingFunction, F2 : Swift.Sendable, F1 : NominalFunctionTypes.AsyncThrowingFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes.AsyncThrowingFunction, F0 : Swift.Sendable, F2.Input == F1.Output, F1.Input == F0.Output {
+	compose(f2, compose(f1, f0))
+}
+@_disfavoredOverload @inlinable public func compose<F2, F1, F0>(_ f2: F2, _ f1: F1, _ f0: F0) -> NominalFunctionTypes.SendableAsyncThrowingFunc<F0.Input, F2.Output, F2.Failure> where F2 : NominalFunctionTypes.AsyncThrowingFunction, F2 : Swift.Sendable, F1 : NominalFunctionTypes.AsyncThrowingFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes.AsyncThrowingFunction, F0 : Swift.Sendable, F2.Failure == F1.Failure, F2.Input == F1.Output, F1.Failure == F0.Failure, F1.Input == F0.Output {
+	compose(f2, compose(f1, f0))
+}
+@_disfavoredOverload @inlinable public func compose<F3, F2, F1, F0>(_ f3: F3, _ f2: F2, _ f1: F1, _ f0: F0) -> NominalFunctionTypes.SendableAsyncThrowingFunc<F0.Input, F3.Output, Either.Either<Either.Either<F0.Failure, F1.Failure>, Either.Either<F2.Failure, F3.Failure>>> where F3 : NominalFunctionTypes.AsyncThrowingFunction, F3 : Swift.Sendable, F2 : NominalFunctionTypes.AsyncThrowingFunction, F2 : Swift.Sendable, F1 : NominalFunctionTypes.AsyncThrowingFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes.AsyncThrowingFunction, F0 : Swift.Sendable, F3.Input == F2.Output, F2.Input == F1.Output, F1.Input == F0.Output {
+	compose(compose(f3, f2), compose(f1, f0))
+}
+@_disfavoredOverload @inlinable public func compose<F3, F2, F1, F0>(_ f3: F3, _ f2: F2, _ f1: F1, _ f0: F0) -> NominalFunctionTypes.SendableAsyncThrowingFunc<F0.Input, F3.Output, F3.Failure> where F3 : NominalFunctionTypes.AsyncThrowingFunction, F3 : Swift.Sendable, F2 : NominalFunctionTypes.AsyncThrowingFunction, F2 : Swift.Sendable, F1 : NominalFunctionTypes.AsyncThrowingFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes.AsyncThrowingFunction, F0 : Swift.Sendable, F3.Failure == F2.Failure, F3.Input == F2.Output, F2.Failure == F1.Failure, F2.Input == F1.Output, F1.Failure == F0.Failure, F1.Input == F0.Output {
+	compose(compose(f3, f2), compose(f1, f0))
+}
+@_disfavoredOverload @inlinable public func compose<F1, F0>(_ f1: F1, _ f0: F0) -> NominalFunctionTypes.SendableSyncThrowingFunc<F0.Input, F1.Output, Either.Either<F0.Failure, F1.Failure>> where F1 : NominalFunctionTypes.SyncThrowingFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes.SyncThrowingFunction, F0 : Swift.Sendable, F1.Input == F0.Output {
+	SendableSyncThrowingFunc { (input: F0.Input) throws(Either<F0.Failure, F1.Failure>) -> F1.Output in
+		do {
+			let partialResult = try f0.run(with: input)
+			do {
+				return try f1.run(with: partialResult)
+			} catch {
+				throw Either<F0.Failure, F1.Failure>.right(error as! F1.Failure)
+			}
+		} catch {
+			throw Either<F0.Failure, F1.Failure>.left(error as! F0.Failure)
+		}
+	}
+}
+@_disfavoredOverload @inlinable public func compose<F1, F0>(_ f1: F1, _ f0: F0) -> NominalFunctionTypes.SendableSyncThrowingFunc<F0.Input, F1.Output, F1.Failure> where F1 : NominalFunctionTypes.SyncThrowingFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes.SyncThrowingFunction, F0 : Swift.Sendable, F1.Failure == F0.Failure, F1.Input == F0.Output {
+	SendableSyncThrowingFunc { (input: F0.Input) throws(F0.Failure) -> F1.Output in
+		do {
+			let partialResult = try f0.run(with: input)
+			do {
+				return try f1.run(with: partialResult)
+			} catch {
+				throw error as! F1.Failure
+			}
+		} catch {
+			throw error as! F0.Failure
+		}
+	}
+}
+@_disfavoredOverload @inlinable public func compose<F2, F1, F0>(_ f2: F2, _ f1: F1, _ f0: F0) -> NominalFunctionTypes.SendableSyncThrowingFunc<F0.Input, F2.Output, Either.Either<Either.Either<F0.Failure, F1.Failure>, F2.Failure>> where F2 : NominalFunctionTypes.SyncThrowingFunction, F2 : Swift.Sendable, F1 : NominalFunctionTypes.SyncThrowingFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes.SyncThrowingFunction, F0 : Swift.Sendable, F2.Input == F1.Output, F1.Input == F0.Output {
+	compose(f2, compose(f1, f0))
+}
+@_disfavoredOverload @inlinable public func compose<F2, F1, F0>(_ f2: F2, _ f1: F1, _ f0: F0) -> NominalFunctionTypes.SendableSyncThrowingFunc<F0.Input, F2.Output, F2.Failure> where F2 : NominalFunctionTypes.SyncThrowingFunction, F2 : Swift.Sendable, F1 : NominalFunctionTypes.SyncThrowingFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes.SyncThrowingFunction, F0 : Swift.Sendable, F2.Failure == F1.Failure, F2.Input == F1.Output, F1.Failure == F0.Failure, F1.Input == F0.Output {
+	compose(f2, compose(f1, f0))
+}
+@_disfavoredOverload @inlinable public func compose<F3, F2, F1, F0>(_ f3: F3, _ f2: F2, _ f1: F1, _ f0: F0) -> NominalFunctionTypes.SendableSyncThrowingFunc<F0.Input, F3.Output, Either.Either<Either.Either<F0.Failure, F1.Failure>, Either.Either<F2.Failure, F3.Failure>>> where F3 : NominalFunctionTypes.SyncThrowingFunction, F3 : Swift.Sendable, F2 : NominalFunctionTypes.SyncThrowingFunction, F2 : Swift.Sendable, F1 : NominalFunctionTypes.SyncThrowingFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes.SyncThrowingFunction, F0 : Swift.Sendable, F3.Input == F2.Output, F2.Input == F1.Output, F1.Input == F0.Output {
+	compose(compose(f3, f2), compose(f1, f0))
+}
+@_disfavoredOverload @inlinable public func compose<F3, F2, F1, F0>(_ f3: F3, _ f2: F2, _ f1: F1, _ f0: F0) -> NominalFunctionTypes.SendableSyncThrowingFunc<F0.Input, F3.Output, F3.Failure> where F3 : NominalFunctionTypes.SyncThrowingFunction, F3 : Swift.Sendable, F2 : NominalFunctionTypes.SyncThrowingFunction, F2 : Swift.Sendable, F1 : NominalFunctionTypes.SyncThrowingFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes.SyncThrowingFunction, F0 : Swift.Sendable, F3.Failure == F2.Failure, F3.Input == F2.Output, F2.Failure == F1.Failure, F2.Input == F1.Output, F1.Failure == F0.Failure, F1.Input == F0.Output {
+	compose(compose(f3, f2), compose(f1, f0))
+}
+@_disfavoredOverload @inlinable public func compose<F1, F0>(_ f1: F1, _ f0: F0) -> NominalFunctionTypes.SendableAsyncFunc<F0.Input, F1.Output> where F1 : NominalFunctionTypes.AsyncFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes.AsyncFunction, F0 : Swift.Sendable, F1.Input == F0.Output {
+	SendableAsyncFunc { (input: F0.Input) async -> F1.Output in
+		await f1.run(with: f0.run(with: input))
+	}
+}
+@_disfavoredOverload @inlinable public func compose<F2, F1, F0>(_ f2: F2, _ f1: F1, _ f0: F0) -> NominalFunctionTypes.SendableAsyncFunc<F0.Input, F2.Output> where F2 : NominalFunctionTypes.AsyncFunction, F2 : Swift.Sendable, F1 : NominalFunctionTypes.AsyncFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes.AsyncFunction, F0 : Swift.Sendable, F2.Input == F1.Output, F1.Input == F0.Output {
+	SendableAsyncFunc { (input: F0.Input) async -> F2.Output in
+		await f2.run(with: f1.run(with: f0.run(with: input)))
+	}
+}
+@_disfavoredOverload @inlinable public func compose<F3, F2, F1, F0>(_ f3: F3, _ f2: F2, _ f1: F1, _ f0: F0) -> NominalFunctionTypes.SendableAsyncFunc<F0.Input, F3.Output> where F3 : NominalFunctionTypes.AsyncFunction, F3 : Swift.Sendable, F2 : NominalFunctionTypes.AsyncFunction, F2 : Swift.Sendable, F1 : NominalFunctionTypes.AsyncFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes.AsyncFunction, F0 : Swift.Sendable, F3.Input == F2.Output, F2.Input == F1.Output, F1.Input == F0.Output {
+	SendableAsyncFunc { (input: F0.Input) async -> F3.Output in
+		await f3.run(with: f2.run(with: f1.run(with: f0.run(with: input))))
+	}
+}
+@_disfavoredOverload @inlinable public func compose<F1, F0>(_ f1: F1, _ f0: F0) -> NominalFunctionTypes.SendableSyncFunc<F0.Input, F1.Output> where F1 : NominalFunctionTypes.SyncFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes.SyncFunction, F0 : Swift.Sendable, F1.Input == F0.Output {
+	SendableSyncFunc { (input: F0.Input) -> F1.Output in
+		f1.run(with: f0.run(with: input))
+	}
+}
+@_disfavoredOverload @inlinable public func compose<F2, F1, F0>(_ f2: F2, _ f1: F1, _ f0: F0) -> NominalFunctionTypes.SendableSyncFunc<F0.Input, F2.Output> where F2 : NominalFunctionTypes.SyncFunction, F2 : Swift.Sendable, F1 : NominalFunctionTypes.SyncFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes.SyncFunction, F0 : Swift.Sendable, F2.Input == F1.Output, F1.Input == F0.Output {
+	SendableSyncFunc { (input: F0.Input) -> F2.Output in
+		f2.run(with: f1.run(with: f0.run(with: input)))
+	}
+}
+@_disfavoredOverload @inlinable public func compose<F3, F2, F1, F0>(_ f3: F3, _ f2: F2, _ f1: F1, _ f0: F0) -> NominalFunctionTypes.SendableSyncFunc<F0.Input, F3.Output> where F3 : NominalFunctionTypes.SyncFunction, F3 : Swift.Sendable, F2 : NominalFunctionTypes.SyncFunction, F2 : Swift.Sendable, F1 : NominalFunctionTypes.SyncFunction, F1 : Swift.Sendable, F0 : NominalFunctionTypes.SyncFunction, F0 : Swift.Sendable, F3.Input == F2.Output, F2.Input == F1.Output, F1.Input == F0.Output {
+	SendableSyncFunc { (input: F0.Input) -> F3.Output in
+		f3.run(with: f2.run(with: f1.run(with: f0.run(with: input))))
+	}
+}
+@_disfavoredOverload @inlinable public func compose<F1, F0>(_ f1: F1, _ f0: F0) -> NominalFunctionTypes.AsyncThrowingFunc<F0.Input, F1.Output, Either.Either<F0.Failure, F1.Failure>> where F1 : NominalFunctionTypes.AsyncThrowingFunction, F0 : NominalFunctionTypes.AsyncThrowingFunction, F1.Input == F0.Output {
+	AsyncThrowingFunc { (input: F0.Input) async throws(Either<F0.Failure, F1.Failure>) -> F1.Output in
+		do {
+			let partialResult = try await f0.run(with: input)
+			do {
+				return try await f1.run(with: partialResult)
+			} catch {
+				throw Either<F0.Failure, F1.Failure>.right(error as! F1.Failure)
+			}
+		} catch {
+			throw Either<F0.Failure, F1.Failure>.left(error as! F0.Failure)
+		}
+	}
+}
+@_disfavoredOverload @inlinable public func compose<F1, F0>(_ f1: F1, _ f0: F0) -> NominalFunctionTypes.AsyncThrowingFunc<F0.Input, F1.Output, F1.Failure> where F1 : NominalFunctionTypes.AsyncThrowingFunction, F0 : NominalFunctionTypes.AsyncThrowingFunction, F1.Failure == F0.Failure, F1.Input == F0.Output {
+	AsyncThrowingFunc { (input: F0.Input) async throws(F0.Failure) -> F1.Output in
+		do {
+			let partialResult = try await f0.run(with: input)
+			do {
+				return try await f1.run(with: partialResult)
+			} catch {
+				throw error as! F1.Failure
+			}
+		} catch {
+			throw error as! F0.Failure
+		}
+	}
+}
+@_disfavoredOverload @inlinable public func compose<F2, F1, F0>(_ f2: F2, _ f1: F1, _ f0: F0) -> NominalFunctionTypes.AsyncThrowingFunc<F0.Input, F2.Output, Either.Either<Either.Either<F0.Failure, F1.Failure>, F2.Failure>> where F2 : NominalFunctionTypes.AsyncThrowingFunction, F1 : NominalFunctionTypes.AsyncThrowingFunction, F0 : NominalFunctionTypes.AsyncThrowingFunction, F2.Input == F1.Output, F1.Input == F0.Output {
+	compose(f2, compose(f1, f0))
+}
+@_disfavoredOverload @inlinable public func compose<F2, F1, F0>(_ f2: F2, _ f1: F1, _ f0: F0) -> NominalFunctionTypes.AsyncThrowingFunc<F0.Input, F2.Output, F2.Failure> where F2 : NominalFunctionTypes.AsyncThrowingFunction, F1 : NominalFunctionTypes.AsyncThrowingFunction, F0 : NominalFunctionTypes.AsyncThrowingFunction, F2.Failure == F1.Failure, F2.Input == F1.Output, F1.Failure == F0.Failure, F1.Input == F0.Output {
+	compose(f2, compose(f1, f0))
+}
+@_disfavoredOverload @inlinable public func compose<F3, F2, F1, F0>(_ f3: F3, _ f2: F2, _ f1: F1, _ f0: F0) -> NominalFunctionTypes.AsyncThrowingFunc<F0.Input, F3.Output, Either.Either<Either.Either<F0.Failure, F1.Failure>, Either.Either<F2.Failure, F3.Failure>>> where F3 : NominalFunctionTypes.AsyncThrowingFunction, F2 : NominalFunctionTypes.AsyncThrowingFunction, F1 : NominalFunctionTypes.AsyncThrowingFunction, F0 : NominalFunctionTypes.AsyncThrowingFunction, F3.Input == F2.Output, F2.Input == F1.Output, F1.Input == F0.Output {
+	compose(compose(f3, f2), compose(f1, f0))
+}
+@_disfavoredOverload @inlinable public func compose<F3, F2, F1, F0>(_ f3: F3, _ f2: F2, _ f1: F1, _ f0: F0) -> NominalFunctionTypes.AsyncThrowingFunc<F0.Input, F3.Output, F3.Failure> where F3 : NominalFunctionTypes.AsyncThrowingFunction, F2 : NominalFunctionTypes.AsyncThrowingFunction, F1 : NominalFunctionTypes.AsyncThrowingFunction, F0 : NominalFunctionTypes.AsyncThrowingFunction, F3.Failure == F2.Failure, F3.Input == F2.Output, F2.Failure == F1.Failure, F2.Input == F1.Output, F1.Failure == F0.Failure, F1.Input == F0.Output {
+	compose(compose(f3, f2), compose(f1, f0))
+}
+@_disfavoredOverload @inlinable public func compose<F1, F0>(_ f1: F1, _ f0: F0) -> NominalFunctionTypes.SyncThrowingFunc<F0.Input, F1.Output, Either.Either<F0.Failure, F1.Failure>> where F1 : NominalFunctionTypes.SyncThrowingFunction, F0 : NominalFunctionTypes.SyncThrowingFunction, F1.Input == F0.Output {
+	SyncThrowingFunc { (input: F0.Input) throws(Either<F0.Failure, F1.Failure>) -> F1.Output in
+		do {
+			let partialResult = try f0.run(with: input)
+			do {
+				return try f1.run(with: partialResult)
+			} catch {
+				throw Either<F0.Failure, F1.Failure>.right(error as! F1.Failure)
+			}
+		} catch {
+			throw Either<F0.Failure, F1.Failure>.left(error as! F0.Failure)
+		}
+	}
+}
+@_disfavoredOverload @inlinable public func compose<F1, F0>(_ f1: F1, _ f0: F0) -> NominalFunctionTypes.SyncThrowingFunc<F0.Input, F1.Output, F1.Failure> where F1 : NominalFunctionTypes.SyncThrowingFunction, F0 : NominalFunctionTypes.SyncThrowingFunction, F1.Failure == F0.Failure, F1.Input == F0.Output {
+	SyncThrowingFunc { (input: F0.Input) throws(F0.Failure) -> F1.Output in
+		do {
+			let partialResult = try f0.run(with: input)
+			do {
+				return try f1.run(with: partialResult)
+			} catch {
+				throw error as! F1.Failure
+			}
+		} catch {
+			throw error as! F0.Failure
+		}
+	}
+}
+@_disfavoredOverload @inlinable public func compose<F2, F1, F0>(_ f2: F2, _ f1: F1, _ f0: F0) -> NominalFunctionTypes.SyncThrowingFunc<F0.Input, F2.Output, Either.Either<Either.Either<F0.Failure, F1.Failure>, F2.Failure>> where F2 : NominalFunctionTypes.SyncThrowingFunction, F1 : NominalFunctionTypes.SyncThrowingFunction, F0 : NominalFunctionTypes.SyncThrowingFunction, F2.Input == F1.Output, F1.Input == F0.Output {
+	compose(f2, compose(f1, f0))
+}
+@_disfavoredOverload @inlinable public func compose<F2, F1, F0>(_ f2: F2, _ f1: F1, _ f0: F0) -> NominalFunctionTypes.SyncThrowingFunc<F0.Input, F2.Output, F2.Failure> where F2 : NominalFunctionTypes.SyncThrowingFunction, F1 : NominalFunctionTypes.SyncThrowingFunction, F0 : NominalFunctionTypes.SyncThrowingFunction, F2.Failure == F1.Failure, F2.Input == F1.Output, F1.Failure == F0.Failure, F1.Input == F0.Output {
+	compose(f2, compose(f1, f0))
+}
+@_disfavoredOverload @inlinable public func compose<F3, F2, F1, F0>(_ f3: F3, _ f2: F2, _ f1: F1, _ f0: F0) -> NominalFunctionTypes.SyncThrowingFunc<F0.Input, F3.Output, Either.Either<Either.Either<F0.Failure, F1.Failure>, Either.Either<F2.Failure, F3.Failure>>> where F3 : NominalFunctionTypes.SyncThrowingFunction, F2 : NominalFunctionTypes.SyncThrowingFunction, F1 : NominalFunctionTypes.SyncThrowingFunction, F0 : NominalFunctionTypes.SyncThrowingFunction, F3.Input == F2.Output, F2.Input == F1.Output, F1.Input == F0.Output {
+	compose(compose(f3, f2), compose(f1, f0))
+}
+@_disfavoredOverload @inlinable public func compose<F3, F2, F1, F0>(_ f3: F3, _ f2: F2, _ f1: F1, _ f0: F0) -> NominalFunctionTypes.SyncThrowingFunc<F0.Input, F3.Output, F3.Failure> where F3 : NominalFunctionTypes.SyncThrowingFunction, F2 : NominalFunctionTypes.SyncThrowingFunction, F1 : NominalFunctionTypes.SyncThrowingFunction, F0 : NominalFunctionTypes.SyncThrowingFunction, F3.Failure == F2.Failure, F3.Input == F2.Output, F2.Failure == F1.Failure, F2.Input == F1.Output, F1.Failure == F0.Failure, F1.Input == F0.Output {
+	compose(compose(f3, f2), compose(f1, f0))
+}
+@_disfavoredOverload @inlinable public func compose<F1, F0>(_ f1: F1, _ f0: F0) -> NominalFunctionTypes.AsyncFunc<F0.Input, F1.Output> where F1 : NominalFunctionTypes.AsyncFunction, F0 : NominalFunctionTypes.AsyncFunction, F1.Input == F0.Output {
+	AsyncFunc { (input: F0.Input) async -> F1.Output in
+		await f1.run(with: f0.run(with: input))
+	}
+}
+@_disfavoredOverload @inlinable public func compose<F2, F1, F0>(_ f2: F2, _ f1: F1, _ f0: F0) -> NominalFunctionTypes.AsyncFunc<F0.Input, F2.Output> where F2 : NominalFunctionTypes.AsyncFunction, F1 : NominalFunctionTypes.AsyncFunction, F0 : NominalFunctionTypes.AsyncFunction, F2.Input == F1.Output, F1.Input == F0.Output {
+	AsyncFunc { (input: F0.Input) async -> F2.Output in
+		await f2.run(with: f1.run(with: f0.run(with: input)))
+	}
+}
+@_disfavoredOverload @inlinable public func compose<F3, F2, F1, F0>(_ f3: F3, _ f2: F2, _ f1: F1, _ f0: F0) -> NominalFunctionTypes.AsyncFunc<F0.Input, F3.Output> where F3 : NominalFunctionTypes.AsyncFunction, F2 : NominalFunctionTypes.AsyncFunction, F1 : NominalFunctionTypes.AsyncFunction, F0 : NominalFunctionTypes.AsyncFunction, F3.Input == F2.Output, F2.Input == F1.Output, F1.Input == F0.Output {
+	AsyncFunc { (input: F0.Input) async -> F3.Output in
+		await f3.run(with: f2.run(with: f1.run(with: f0.run(with: input))))
+	}
+}
+@_disfavoredOverload @inlinable public func compose<F1, F0>(_ f1: F1, _ f0: F0) -> NominalFunctionTypes.SyncFunc<F0.Input, F1.Output> where F1 : NominalFunctionTypes.SyncFunction, F0 : NominalFunctionTypes.SyncFunction, F1.Input == F0.Output {
+	SyncFunc { (input: F0.Input) -> F1.Output in
+		f1.run(with: f0.run(with: input))
+	}
+}
+@_disfavoredOverload @inlinable public func compose<F2, F1, F0>(_ f2: F2, _ f1: F1, _ f0: F0) -> NominalFunctionTypes.SyncFunc<F0.Input, F2.Output> where F2 : NominalFunctionTypes.SyncFunction, F1 : NominalFunctionTypes.SyncFunction, F0 : NominalFunctionTypes.SyncFunction, F2.Input == F1.Output, F1.Input == F0.Output {
+	SyncFunc { (input: F0.Input) -> F2.Output in
+		f2.run(with: f1.run(with: f0.run(with: input)))
+	}
+}
+@_disfavoredOverload @inlinable public func compose<F3, F2, F1, F0>(_ f3: F3, _ f2: F2, _ f1: F1, _ f0: F0) -> NominalFunctionTypes.SyncFunc<F0.Input, F3.Output> where F3 : NominalFunctionTypes.SyncFunction, F2 : NominalFunctionTypes.SyncFunction, F1 : NominalFunctionTypes.SyncFunction, F0 : NominalFunctionTypes.SyncFunction, F3.Input == F2.Output, F2.Input == F1.Output, F1.Input == F0.Output {
+	SyncFunc { (input: F0.Input) -> F3.Output in
+		f3.run(with: f2.run(with: f1.run(with: f0.run(with: input))))
+	}
+}
+@inlinable public func pipe<F0, F1>(_ f0: F0, _ f1: F1) -> NominalFunctionTypes.MainActorAsyncThrowingFunc<F0.Input, F1.Output, Either.Either<F0.Failure, F1.Failure>> where F0 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F1 : Swift.Sendable, F0.Output == F1.Input {
+	MainActorAsyncThrowingFunc { (input: F0.Input) async throws(Either<F0.Failure, F1.Failure>) -> F1.Output in
+		do {
+			let partialResult = try await f0.run(with: input)
+			do {
+				return try await f1.run(with: partialResult)
+			} catch {
+				throw Either<F0.Failure, F1.Failure>.right(error as! F1.Failure)
+			}
+		} catch {
+			throw Either<F0.Failure, F1.Failure>.left(error as! F0.Failure)
+		}
+	}
+}
+@inlinable public func pipe<F0, F1>(_ f0: F0, _ f1: F1) -> NominalFunctionTypes.MainActorAsyncThrowingFunc<F0.Input, F1.Output, F1.Failure> where F0 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F1 : Swift.Sendable, F0.Failure == F1.Failure, F0.Output == F1.Input {
+	MainActorAsyncThrowingFunc { (input: F0.Input) async throws(F0.Failure) -> F1.Output in
+		do {
+			let partialResult = try await f0.run(with: input)
+			do {
+				return try await f1.run(with: partialResult)
+			} catch {
+				throw error as! F1.Failure
+			}
+		} catch {
+			throw error as! F0.Failure
+		}
+	}
+}
+@inlinable public func pipe<F0, F1>(_ f0: F0, _ f1: F1) -> NominalFunctionTypes.MainActorAsyncThrowingFunc<F0.Input, F1.Output, Either.Either<F0.Failure, F1.Failure>> where F0 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes.AsyncThrowingFunction, F1 : Swift.Sendable, F0.Output : Swift.Sendable, F0.Output == F1.Input {
+	MainActorAsyncThrowingFunc { (input: F0.Input) async throws(Either<F0.Failure, F1.Failure>) -> F1.Output in
+		do {
+			let partialResult = try await f0.run(with: input)
+			do {
+				return try await f1.run(with: partialResult)
+			} catch {
+				throw Either<F0.Failure, F1.Failure>.right(error as! F1.Failure)
+			}
+		} catch {
+			throw Either<F0.Failure, F1.Failure>.left(error as! F0.Failure)
+		}
+	}
+}
+@inlinable public func pipe<F0, F1>(_ f0: F0, _ f1: F1) -> NominalFunctionTypes.MainActorAsyncThrowingFunc<F0.Input, F1.Output, F1.Failure> where F0 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes.AsyncThrowingFunction, F1 : Swift.Sendable, F0.Failure == F1.Failure, F0.Output : Swift.Sendable, F0.Output == F1.Input {
+	MainActorAsyncThrowingFunc { (input: F0.Input) async throws(F0.Failure) -> F1.Output in
+		do {
+			let partialResult = try await f0.run(with: input)
+			do {
+				return try await f1.run(with: partialResult)
+			} catch {
+				throw error as! F1.Failure
+			}
+		} catch {
+			throw error as! F0.Failure
+		}
+	}
+}
+@inlinable public func pipe<F0, F1>(_ f0: F0, _ f1: F1) -> NominalFunctionTypes.MainActorAsyncThrowingFunc<F0.Input, F1.Output, Either.Either<F0.Failure, F1.Failure>> where F0 : NominalFunctionTypes.AsyncThrowingFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F1 : Swift.Sendable, F0.Input : Swift.Sendable, F0.Output == F1.Input {
+	MainActorAsyncThrowingFunc { (input: F0.Input) async throws(Either<F0.Failure, F1.Failure>) -> F1.Output in
+		do {
+			let partialResult = try await f0.run(with: input)
+			do {
+				return try await f1.run(with: partialResult)
+			} catch {
+				throw Either<F0.Failure, F1.Failure>.right(error as! F1.Failure)
+			}
+		} catch {
+			throw Either<F0.Failure, F1.Failure>.left(error as! F0.Failure)
+		}
+	}
+}
+@inlinable public func pipe<F0, F1>(_ f0: F0, _ f1: F1) -> NominalFunctionTypes.MainActorAsyncThrowingFunc<F0.Input, F1.Output, F1.Failure> where F0 : NominalFunctionTypes.AsyncThrowingFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F1 : Swift.Sendable, F0.Failure == F1.Failure, F0.Input : Swift.Sendable, F0.Output == F1.Input {
+	MainActorAsyncThrowingFunc { (input: F0.Input) async throws(F0.Failure) -> F1.Output in
+		do {
+			let partialResult = try await f0.run(with: input)
+			do {
+				return try await f1.run(with: partialResult)
+			} catch {
+				throw error as! F1.Failure
+			}
+		} catch {
+			throw error as! F0.Failure
+		}
+	}
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1, F2>(_ f0: F0, _ f1: F1, _ f2: F2) -> NominalFunctionTypes.MainActorAsyncThrowingFunc<F0.Input, F2.Output, Either.Either<Either.Either<F0.Failure, F1.Failure>, F2.Failure>> where F0 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F1 : Swift.Sendable, F2 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F2 : Swift.Sendable, F0.Output == F1.Input, F1.Output == F2.Input {
+	pipe(pipe(f0, f1), f2)
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1, F2>(_ f0: F0, _ f1: F1, _ f2: F2) -> NominalFunctionTypes.MainActorAsyncThrowingFunc<F0.Input, F2.Output, F2.Failure> where F0 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F1 : Swift.Sendable, F2 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F2 : Swift.Sendable, F0.Failure == F1.Failure, F0.Output == F1.Input, F1.Failure == F2.Failure, F1.Output == F2.Input {
+	pipe(pipe(f0, f1), f2)
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1, F2, F3>(_ f0: F0, _ f1: F1, _ f2: F2, _ f3: F3) -> NominalFunctionTypes.MainActorAsyncThrowingFunc<F0.Input, F3.Output, Either.Either<Either.Either<F0.Failure, F1.Failure>, Either.Either<F2.Failure, F3.Failure>>> where F0 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F1 : Swift.Sendable, F2 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F2 : Swift.Sendable, F3 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F3 : Swift.Sendable, F0.Output == F1.Input, F1.Output == F2.Input, F2.Output == F3.Input {
+	pipe(pipe(f0, f1), pipe(f2, f3))
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1, F2, F3>(_ f0: F0, _ f1: F1, _ f2: F2, _ f3: F3) -> NominalFunctionTypes.MainActorAsyncThrowingFunc<F0.Input, F3.Output, F3.Failure> where F0 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F1 : Swift.Sendable, F2 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F2 : Swift.Sendable, F3 : NominalFunctionTypes._MainActorAsyncThrowingFunction, F3 : Swift.Sendable, F0.Failure == F1.Failure, F0.Output == F1.Input, F1.Failure == F2.Failure, F1.Output == F2.Input, F2.Failure == F3.Failure, F2.Output == F3.Input {
+	pipe(pipe(f0, f1), pipe(f2, f3))
+}
+@inlinable public func pipe<F0, F1>(_ f0: F0, _ f1: F1) -> NominalFunctionTypes.MainActorSyncThrowingFunc<F0.Input, F1.Output, Either.Either<F0.Failure, F1.Failure>> where F0 : NominalFunctionTypes._MainActorSyncThrowingFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes._MainActorSyncThrowingFunction, F1 : Swift.Sendable, F0.Output == F1.Input {
+	MainActorSyncThrowingFunc { (input: F0.Input) throws(Either<F0.Failure, F1.Failure>) -> F1.Output in
+		do {
+			let partialResult = try f0.run(with: input)
+			do {
+				return try f1.run(with: partialResult)
+			} catch {
+				throw Either<F0.Failure, F1.Failure>.right(error as! F1.Failure)
+			}
+		} catch {
+			throw Either<F0.Failure, F1.Failure>.left(error as! F0.Failure)
+		}
+	}
+}
+@inlinable public func pipe<F0, F1>(_ f0: F0, _ f1: F1) -> NominalFunctionTypes.MainActorSyncThrowingFunc<F0.Input, F1.Output, F1.Failure> where F0 : NominalFunctionTypes._MainActorSyncThrowingFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes._MainActorSyncThrowingFunction, F1 : Swift.Sendable, F0.Failure == F1.Failure, F0.Output == F1.Input {
+	MainActorSyncThrowingFunc { (input: F0.Input) throws(F0.Failure) -> F1.Output in
+		do {
+			let partialResult = try f0.run(with: input)
+			do {
+				return try f1.run(with: partialResult)
+			} catch {
+				throw error as! F1.Failure
+			}
+		} catch {
+			throw error as! F0.Failure
+		}
+	}
+}
+@inlinable public func pipe<F0, F1>(_ f0: F0, _ f1: F1) -> NominalFunctionTypes.MainActorSyncThrowingFunc<F0.Input, F1.Output, Either.Either<F0.Failure, F1.Failure>> where F0 : NominalFunctionTypes._MainActorSyncThrowingFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes.SyncThrowingFunction, F1 : Swift.Sendable, F0.Output : Swift.Sendable, F0.Output == F1.Input {
+	MainActorSyncThrowingFunc { (input: F0.Input) throws(Either<F0.Failure, F1.Failure>) -> F1.Output in
+		do {
+			let partialResult = try f0.run(with: input)
+			do {
+				return try f1.run(with: partialResult)
+			} catch {
+				throw Either<F0.Failure, F1.Failure>.right(error as! F1.Failure)
+			}
+		} catch {
+			throw Either<F0.Failure, F1.Failure>.left(error as! F0.Failure)
+		}
+	}
+}
+@inlinable public func pipe<F0, F1>(_ f0: F0, _ f1: F1) -> NominalFunctionTypes.MainActorSyncThrowingFunc<F0.Input, F1.Output, F1.Failure> where F0 : NominalFunctionTypes._MainActorSyncThrowingFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes.SyncThrowingFunction, F1 : Swift.Sendable, F0.Failure == F1.Failure, F0.Output : Swift.Sendable, F0.Output == F1.Input {
+	MainActorSyncThrowingFunc { (input: F0.Input) throws(F0.Failure) -> F1.Output in
+		do {
+			let partialResult = try f0.run(with: input)
+			do {
+				return try f1.run(with: partialResult)
+			} catch {
+				throw error as! F1.Failure
+			}
+		} catch {
+			throw error as! F0.Failure
+		}
+	}
+}
+@inlinable public func pipe<F0, F1>(_ f0: F0, _ f1: F1) -> NominalFunctionTypes.MainActorSyncThrowingFunc<F0.Input, F1.Output, Either.Either<F0.Failure, F1.Failure>> where F0 : NominalFunctionTypes.SyncThrowingFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes._MainActorSyncThrowingFunction, F1 : Swift.Sendable, F0.Input : Swift.Sendable, F0.Output == F1.Input {
+	MainActorSyncThrowingFunc { (input: F0.Input) throws(Either<F0.Failure, F1.Failure>) -> F1.Output in
+		do {
+			let partialResult = try f0.run(with: input)
+			do {
+				return try f1.run(with: partialResult)
+			} catch {
+				throw Either<F0.Failure, F1.Failure>.right(error as! F1.Failure)
+			}
+		} catch {
+			throw Either<F0.Failure, F1.Failure>.left(error as! F0.Failure)
+		}
+	}
+}
+@inlinable public func pipe<F0, F1>(_ f0: F0, _ f1: F1) -> NominalFunctionTypes.MainActorSyncThrowingFunc<F0.Input, F1.Output, F1.Failure> where F0 : NominalFunctionTypes.SyncThrowingFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes._MainActorSyncThrowingFunction, F1 : Swift.Sendable, F0.Failure == F1.Failure, F0.Input : Swift.Sendable, F0.Output == F1.Input {
+	MainActorSyncThrowingFunc { (input: F0.Input) throws(F0.Failure) -> F1.Output in
+		do {
+			let partialResult = try f0.run(with: input)
+			do {
+				return try f1.run(with: partialResult)
+			} catch {
+				throw error as! F1.Failure
+			}
+		} catch {
+			throw error as! F0.Failure
+		}
+	}
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1, F2>(_ f0: F0, _ f1: F1, _ f2: F2) -> NominalFunctionTypes.MainActorSyncThrowingFunc<F0.Input, F2.Output, Either.Either<Either.Either<F0.Failure, F1.Failure>, F2.Failure>> where F0 : NominalFunctionTypes._MainActorSyncThrowingFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes._MainActorSyncThrowingFunction, F1 : Swift.Sendable, F2 : NominalFunctionTypes._MainActorSyncThrowingFunction, F2 : Swift.Sendable, F0.Output == F1.Input, F1.Output == F2.Input {
+	pipe(pipe(f0, f1), f2)
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1, F2>(_ f0: F0, _ f1: F1, _ f2: F2) -> NominalFunctionTypes.MainActorSyncThrowingFunc<F0.Input, F2.Output, F2.Failure> where F0 : NominalFunctionTypes._MainActorSyncThrowingFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes._MainActorSyncThrowingFunction, F1 : Swift.Sendable, F2 : NominalFunctionTypes._MainActorSyncThrowingFunction, F2 : Swift.Sendable, F0.Failure == F1.Failure, F0.Output == F1.Input, F1.Failure == F2.Failure, F1.Output == F2.Input {
+	pipe(pipe(f0, f1), f2)
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1, F2, F3>(_ f0: F0, _ f1: F1, _ f2: F2, _ f3: F3) -> NominalFunctionTypes.MainActorSyncThrowingFunc<F0.Input, F3.Output, Either.Either<Either.Either<F0.Failure, F1.Failure>, Either.Either<F2.Failure, F3.Failure>>> where F0 : NominalFunctionTypes._MainActorSyncThrowingFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes._MainActorSyncThrowingFunction, F1 : Swift.Sendable, F2 : NominalFunctionTypes._MainActorSyncThrowingFunction, F2 : Swift.Sendable, F3 : NominalFunctionTypes._MainActorSyncThrowingFunction, F3 : Swift.Sendable, F0.Output == F1.Input, F1.Output == F2.Input, F2.Output == F3.Input {
+	pipe(pipe(f0, f1), pipe(f2, f3))
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1, F2, F3>(_ f0: F0, _ f1: F1, _ f2: F2, _ f3: F3) -> NominalFunctionTypes.MainActorSyncThrowingFunc<F0.Input, F3.Output, F3.Failure> where F0 : NominalFunctionTypes._MainActorSyncThrowingFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes._MainActorSyncThrowingFunction, F1 : Swift.Sendable, F2 : NominalFunctionTypes._MainActorSyncThrowingFunction, F2 : Swift.Sendable, F3 : NominalFunctionTypes._MainActorSyncThrowingFunction, F3 : Swift.Sendable, F0.Failure == F1.Failure, F0.Output == F1.Input, F1.Failure == F2.Failure, F1.Output == F2.Input, F2.Failure == F3.Failure, F2.Output == F3.Input {
+	pipe(pipe(f0, f1), pipe(f2, f3))
+}
+@inlinable public func pipe<F0, F1>(_ f0: F0, _ f1: F1) -> NominalFunctionTypes.MainActorAsyncFunc<F0.Input, F1.Output> where F0 : NominalFunctionTypes._MainActorAsyncFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes._MainActorAsyncFunction, F1 : Swift.Sendable, F0.Output == F1.Input {
+	MainActorAsyncFunc { (input: F0.Input) async -> F1.Output in
+		await f1.run(with:f0.run(with: input))
+	}
+}
+@inlinable public func pipe<F0, F1>(_ f0: F0, _ f1: F1) -> NominalFunctionTypes.MainActorAsyncFunc<F0.Input, F1.Output> where F0 : NominalFunctionTypes._MainActorAsyncFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes.AsyncFunction, F1 : Swift.Sendable, F0.Input : Swift.Sendable, F0.Output == F1.Input {
+	MainActorAsyncFunc { (input: F0.Input) async -> F1.Output in
+		await f1.run(with:f0.run(with: input))
+	}
+}
+@inlinable public func pipe<F0, F1>(_ f0: F0, _ f1: F1) -> NominalFunctionTypes.MainActorAsyncFunc<F0.Input, F1.Output> where F0 : NominalFunctionTypes.AsyncFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes._MainActorAsyncFunction, F1 : Swift.Sendable, F0.Input : Swift.Sendable, F0.Output == F1.Input {
+	MainActorAsyncFunc { (input: F0.Input) async -> F1.Output in
+		await f1.run(with: f0.run(with: input))
+	}
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1, F2>(_ f0: F0, _ f1: F1, _ f2: F2) -> NominalFunctionTypes.MainActorAsyncFunc<F0.Input, F2.Output> where F0 : NominalFunctionTypes._MainActorAsyncFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes._MainActorAsyncFunction, F1 : Swift.Sendable, F2 : NominalFunctionTypes._MainActorAsyncFunction, F2 : Swift.Sendable, F0.Output == F1.Input, F1.Output == F2.Input {
+	MainActorAsyncFunc { (input: F0.Input) async -> F2.Output in
+		await f2.run(with: f1.run(with: f0.run(with: input)))
+	}
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1, F2, F3>(_ f0: F0, _ f1: F1, _ f2: F2, _ f3: F3) -> NominalFunctionTypes.MainActorAsyncFunc<F0.Input, F3.Output> where F0 : NominalFunctionTypes._MainActorAsyncFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes._MainActorAsyncFunction, F1 : Swift.Sendable, F2 : NominalFunctionTypes._MainActorAsyncFunction, F2 : Swift.Sendable, F3 : NominalFunctionTypes._MainActorAsyncFunction, F3 : Swift.Sendable, F0.Output == F1.Input, F1.Output == F2.Input, F2.Output == F3.Input {
+	MainActorAsyncFunc { (input: F0.Input) async -> F3.Output in
+		await f3.run(with: f2.run(with: f1.run(with: f0.run(with: input))))
+	}
+}
+@inlinable public func pipe<F0, F1>(_ f0: F0, _ f1: F1) -> NominalFunctionTypes.MainActorSyncFunc<F0.Input, F1.Output> where F0 : NominalFunctionTypes._MainActorSyncFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes._MainActorSyncFunction, F1 : Swift.Sendable, F0.Output == F1.Input {
+	MainActorSyncFunc { (input: F0.Input) -> F1.Output in
+		f1.run(with:f0.run(with: input))
+	}
+}
+@inlinable public func pipe<F0, F1>(_ f0: F0, _ f1: F1) -> NominalFunctionTypes.MainActorSyncFunc<F0.Input, F1.Output> where F0 : NominalFunctionTypes._MainActorSyncFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes.SyncFunction, F1 : Swift.Sendable, F0.Input : Swift.Sendable, F0.Output == F1.Input {
+	MainActorSyncFunc { (input: F0.Input) -> F1.Output in
+		f1.run(with:f0.run(with: input))
+	}
+}
+@inlinable public func pipe<F0, F1>(_ f0: F0, _ f1: F1) -> NominalFunctionTypes.MainActorSyncFunc<F0.Input, F1.Output> where F0 : NominalFunctionTypes.SyncFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes._MainActorSyncFunction, F1 : Swift.Sendable, F0.Input : Swift.Sendable, F0.Output == F1.Input {
+	MainActorSyncFunc { (input: F0.Input) -> F1.Output in
+		f1.run(with: f0.run(with: input))
+	}
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1, F2>(_ f0: F0, _ f1: F1, _ f2: F2) -> NominalFunctionTypes.MainActorSyncFunc<F0.Input, F2.Output> where F0 : NominalFunctionTypes._MainActorSyncFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes._MainActorSyncFunction, F1 : Swift.Sendable, F2 : NominalFunctionTypes._MainActorSyncFunction, F2 : Swift.Sendable, F0.Output == F1.Input, F1.Output == F2.Input {
+	MainActorSyncFunc { (input: F0.Input) -> F2.Output in
+		f2.run(with: f1.run(with: f0.run(with: input)))
+	}
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1, F2, F3>(_ f0: F0, _ f1: F1, _ f2: F2, _ f3: F3) -> NominalFunctionTypes.MainActorSyncFunc<F0.Input, F3.Output> where F0 : NominalFunctionTypes._MainActorSyncFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes._MainActorSyncFunction, F1 : Swift.Sendable, F2 : NominalFunctionTypes._MainActorSyncFunction, F2 : Swift.Sendable, F3 : NominalFunctionTypes._MainActorSyncFunction, F3 : Swift.Sendable, F0.Output == F1.Input, F1.Output == F2.Input, F2.Output == F3.Input {
+	MainActorSyncFunc { (input: F0.Input) -> F3.Output in
+		f3.run(with: f2.run(with: f1.run(with: f0.run(with: input))))
+	}
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1>(_ f0: F0, _ f1: F1) -> NominalFunctionTypes.SendableAsyncThrowingFunc<F0.Input, F1.Output, Either.Either<F0.Failure, F1.Failure>> where F0 : NominalFunctionTypes.AsyncThrowingFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes.AsyncThrowingFunction, F1 : Swift.Sendable, F0.Output == F1.Input {
+	SendableAsyncThrowingFunc { (input: F0.Input) async throws(Either<F0.Failure, F1.Failure>) -> F1.Output in
+		do {
+			let partialResult = try await f0.run(with: input)
+			do {
+				return try await f1.run(with: partialResult)
+			} catch {
+				throw Either<F0.Failure, F1.Failure>.right(error as! F1.Failure)
+			}
+		} catch {
+			throw Either<F0.Failure, F1.Failure>.left(error as! F0.Failure)
+		}
+	}
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1>(_ f0: F0, _ f1: F1) -> NominalFunctionTypes.SendableAsyncThrowingFunc<F0.Input, F1.Output, F1.Failure> where F0 : NominalFunctionTypes.AsyncThrowingFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes.AsyncThrowingFunction, F1 : Swift.Sendable, F0.Failure == F1.Failure, F0.Output == F1.Input {
+	SendableAsyncThrowingFunc { (input: F0.Input) async throws(F0.Failure) -> F1.Output in
+		do {
+			let partialResult = try await f0.run(with: input)
+			do {
+				return try await f1.run(with: partialResult)
+			} catch {
+				throw error as! F1.Failure
+			}
+		} catch {
+			throw error as! F0.Failure
+		}
+	}
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1, F2>(_ f0: F0, _ f1: F1, _ f2: F2) -> NominalFunctionTypes.SendableAsyncThrowingFunc<F0.Input, F2.Output, Either.Either<Either.Either<F0.Failure, F1.Failure>, F2.Failure>> where F0 : NominalFunctionTypes.AsyncThrowingFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes.AsyncThrowingFunction, F1 : Swift.Sendable, F2 : NominalFunctionTypes.AsyncThrowingFunction, F2 : Swift.Sendable, F0.Output == F1.Input, F1.Output == F2.Input {
+	pipe(pipe(f0, f1), f2)
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1, F2>(_ f0: F0, _ f1: F1, _ f2: F2) -> NominalFunctionTypes.SendableAsyncThrowingFunc<F0.Input, F2.Output, F2.Failure> where F0 : NominalFunctionTypes.AsyncThrowingFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes.AsyncThrowingFunction, F1 : Swift.Sendable, F2 : NominalFunctionTypes.AsyncThrowingFunction, F2 : Swift.Sendable, F0.Failure == F1.Failure, F0.Output == F1.Input, F1.Failure == F2.Failure, F1.Output == F2.Input {
+	pipe(pipe(f0, f1), f2)
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1, F2, F3>(_ f0: F0, _ f1: F1, _ f2: F2, _ f3: F3) -> NominalFunctionTypes.SendableAsyncThrowingFunc<F0.Input, F3.Output, Either.Either<Either.Either<F0.Failure, F1.Failure>, Either.Either<F2.Failure, F3.Failure>>> where F0 : NominalFunctionTypes.AsyncThrowingFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes.AsyncThrowingFunction, F1 : Swift.Sendable, F2 : NominalFunctionTypes.AsyncThrowingFunction, F2 : Swift.Sendable, F3 : NominalFunctionTypes.AsyncThrowingFunction, F3 : Swift.Sendable, F0.Output == F1.Input, F1.Output == F2.Input, F2.Output == F3.Input {
+	pipe(pipe(f0, f1), pipe(f2, f3))
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1, F2, F3>(_ f0: F0, _ f1: F1, _ f2: F2, _ f3: F3) -> NominalFunctionTypes.SendableAsyncThrowingFunc<F0.Input, F3.Output, F3.Failure> where F0 : NominalFunctionTypes.AsyncThrowingFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes.AsyncThrowingFunction, F1 : Swift.Sendable, F2 : NominalFunctionTypes.AsyncThrowingFunction, F2 : Swift.Sendable, F3 : NominalFunctionTypes.AsyncThrowingFunction, F3 : Swift.Sendable, F0.Failure == F1.Failure, F0.Output == F1.Input, F1.Failure == F2.Failure, F1.Output == F2.Input, F2.Failure == F3.Failure, F2.Output == F3.Input {
+	pipe(pipe(f0, f1), pipe(f2, f3))
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1>(_ f0: F0, _ f1: F1) -> NominalFunctionTypes.SendableSyncThrowingFunc<F0.Input, F1.Output, Either.Either<F0.Failure, F1.Failure>> where F0 : NominalFunctionTypes.SyncThrowingFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes.SyncThrowingFunction, F1 : Swift.Sendable, F0.Output == F1.Input {
+	SendableSyncThrowingFunc { (input: F0.Input) throws(Either<F0.Failure, F1.Failure>) -> F1.Output in
+		do {
+			let partialResult = try f0.run(with: input)
+			do {
+				return try f1.run(with: partialResult)
+			} catch {
+				throw Either<F0.Failure, F1.Failure>.right(error as! F1.Failure)
+			}
+		} catch {
+			throw Either<F0.Failure, F1.Failure>.left(error as! F0.Failure)
+		}
+	}
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1>(_ f0: F0, _ f1: F1) -> NominalFunctionTypes.SendableSyncThrowingFunc<F0.Input, F1.Output, F1.Failure> where F0 : NominalFunctionTypes.SyncThrowingFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes.SyncThrowingFunction, F1 : Swift.Sendable, F0.Failure == F1.Failure, F0.Output == F1.Input {
+	SendableSyncThrowingFunc { (input: F0.Input) throws(F0.Failure) -> F1.Output in
+		do {
+			let partialResult = try f0.run(with: input)
+			do {
+				return try f1.run(with: partialResult)
+			} catch {
+				throw error as! F1.Failure
+			}
+		} catch {
+			throw error as! F0.Failure
+		}
+	}
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1, F2>(_ f0: F0, _ f1: F1, _ f2: F2) -> NominalFunctionTypes.SendableSyncThrowingFunc<F0.Input, F2.Output, Either.Either<Either.Either<F0.Failure, F1.Failure>, F2.Failure>> where F0 : NominalFunctionTypes.SyncThrowingFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes.SyncThrowingFunction, F1 : Swift.Sendable, F2 : NominalFunctionTypes.SyncThrowingFunction, F2 : Swift.Sendable, F0.Output == F1.Input, F1.Output == F2.Input {
+	pipe(pipe(f0, f1), f2)
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1, F2>(_ f0: F0, _ f1: F1, _ f2: F2) -> NominalFunctionTypes.SendableSyncThrowingFunc<F0.Input, F2.Output, F2.Failure> where F0 : NominalFunctionTypes.SyncThrowingFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes.SyncThrowingFunction, F1 : Swift.Sendable, F2 : NominalFunctionTypes.SyncThrowingFunction, F2 : Swift.Sendable, F0.Failure == F1.Failure, F0.Output == F1.Input, F1.Failure == F2.Failure, F1.Output == F2.Input {
+	pipe(pipe(f0, f1), f2)
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1, F2, F3>(_ f0: F0, _ f1: F1, _ f2: F2, _ f3: F3) -> NominalFunctionTypes.SendableSyncThrowingFunc<F0.Input, F3.Output, Either.Either<Either.Either<F0.Failure, F1.Failure>, Either.Either<F2.Failure, F3.Failure>>> where F0 : NominalFunctionTypes.SyncThrowingFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes.SyncThrowingFunction, F1 : Swift.Sendable, F2 : NominalFunctionTypes.SyncThrowingFunction, F2 : Swift.Sendable, F3 : NominalFunctionTypes.SyncThrowingFunction, F3 : Swift.Sendable, F0.Output == F1.Input, F1.Output == F2.Input, F2.Output == F3.Input {
+	pipe(pipe(f0, f1), pipe(f2, f3))
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1, F2, F3>(_ f0: F0, _ f1: F1, _ f2: F2, _ f3: F3) -> NominalFunctionTypes.SendableSyncThrowingFunc<F0.Input, F3.Output, F3.Failure> where F0 : NominalFunctionTypes.SyncThrowingFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes.SyncThrowingFunction, F1 : Swift.Sendable, F2 : NominalFunctionTypes.SyncThrowingFunction, F2 : Swift.Sendable, F3 : NominalFunctionTypes.SyncThrowingFunction, F3 : Swift.Sendable, F0.Failure == F1.Failure, F0.Output == F1.Input, F1.Failure == F2.Failure, F1.Output == F2.Input, F2.Failure == F3.Failure, F2.Output == F3.Input {
+	pipe(pipe(f0, f1), pipe(f2, f3))
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1>(_ f0: F0, _ f1: F1) -> NominalFunctionTypes.SendableAsyncFunc<F0.Input, F1.Output> where F0 : NominalFunctionTypes.AsyncFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes.AsyncFunction, F1 : Swift.Sendable, F0.Output == F1.Input {
+	SendableAsyncFunc { (input: F0.Input) async -> F1.Output in
+		await f1.run(with: f0.run(with: input))
+	}
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1, F2>(_ f0: F0, _ f1: F1, _ f2: F2) -> NominalFunctionTypes.SendableAsyncFunc<F0.Input, F2.Output> where F0 : NominalFunctionTypes.AsyncFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes.AsyncFunction, F1 : Swift.Sendable, F2 : NominalFunctionTypes.AsyncFunction, F2 : Swift.Sendable, F0.Output == F1.Input, F1.Output == F2.Input {
+	SendableAsyncFunc { (input: F0.Input) async -> F2.Output in
+		await f2.run(with: f1.run(with: f0.run(with: input)))
+	}
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1, F2, F3>(_ f0: F0, _ f1: F1, _ f2: F2, _ f3: F3) -> NominalFunctionTypes.SendableAsyncFunc<F0.Input, F3.Output> where F0 : NominalFunctionTypes.AsyncFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes.AsyncFunction, F1 : Swift.Sendable, F2 : NominalFunctionTypes.AsyncFunction, F2 : Swift.Sendable, F3 : NominalFunctionTypes.AsyncFunction, F3 : Swift.Sendable, F0.Output == F1.Input, F1.Output == F2.Input, F2.Output == F3.Input {
+	SendableAsyncFunc { (input: F0.Input) async -> F3.Output in
+		await f3.run(with: f2.run(with: f1.run(with: f0.run(with: input))))
+	}
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1>(_ f0: F0, _ f1: F1) -> NominalFunctionTypes.SendableSyncFunc<F0.Input, F1.Output> where F0 : NominalFunctionTypes.SyncFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes.SyncFunction, F1 : Swift.Sendable, F0.Output == F1.Input {
+	SendableSyncFunc { (input: F0.Input) -> F1.Output in
+		f1.run(with: f0.run(with: input))
+	}
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1, F2>(_ f0: F0, _ f1: F1, _ f2: F2) -> NominalFunctionTypes.SendableSyncFunc<F0.Input, F2.Output> where F0 : NominalFunctionTypes.SyncFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes.SyncFunction, F1 : Swift.Sendable, F2 : NominalFunctionTypes.SyncFunction, F2 : Swift.Sendable, F0.Output == F1.Input, F1.Output == F2.Input {
+	SendableSyncFunc { (input: F0.Input) -> F2.Output in
+		f2.run(with: f1.run(with: f0.run(with: input)))
+	}
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1, F2, F3>(_ f0: F0, _ f1: F1, _ f2: F2, _ f3: F3) -> NominalFunctionTypes.SendableSyncFunc<F0.Input, F3.Output> where F0 : NominalFunctionTypes.SyncFunction, F0 : Swift.Sendable, F1 : NominalFunctionTypes.SyncFunction, F1 : Swift.Sendable, F2 : NominalFunctionTypes.SyncFunction, F2 : Swift.Sendable, F3 : NominalFunctionTypes.SyncFunction, F3 : Swift.Sendable, F0.Output == F1.Input, F1.Output == F2.Input, F2.Output == F3.Input {
+	SendableSyncFunc { (input: F0.Input) -> F3.Output in
+		f3.run(with: f2.run(with: f1.run(with: f0.run(with: input))))
+	}
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1>(_ f0: F0, _ f1: F1) -> NominalFunctionTypes.AsyncThrowingFunc<F0.Input, F1.Output, Either.Either<F0.Failure, F1.Failure>> where F0 : NominalFunctionTypes.AsyncThrowingFunction, F1 : NominalFunctionTypes.AsyncThrowingFunction, F0.Output == F1.Input {
+	AsyncThrowingFunc { (input: F0.Input) async throws(Either<F0.Failure, F1.Failure>) -> F1.Output in
+		do {
+			let partialResult = try await f0.run(with: input)
+			do {
+				return try await f1.run(with: partialResult)
+			} catch {
+				throw Either<F0.Failure, F1.Failure>.right(error as! F1.Failure)
+			}
+		} catch {
+			throw Either<F0.Failure, F1.Failure>.left(error as! F0.Failure)
+		}
+	}
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1>(_ f0: F0, _ f1: F1) -> NominalFunctionTypes.AsyncThrowingFunc<F0.Input, F1.Output, F1.Failure> where F0 : NominalFunctionTypes.AsyncThrowingFunction, F1 : NominalFunctionTypes.AsyncThrowingFunction, F0.Failure == F1.Failure, F0.Output == F1.Input {
+	AsyncThrowingFunc { (input: F0.Input) async throws(F0.Failure) -> F1.Output in
+		do {
+			let partialResult = try await f0.run(with: input)
+			do {
+				return try await f1.run(with: partialResult)
+			} catch {
+				throw error as! F1.Failure
+			}
+		} catch {
+			throw error as! F0.Failure
+		}
+	}
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1, F2>(_ f0: F0, _ f1: F1, _ f2: F2) -> NominalFunctionTypes.AsyncThrowingFunc<F0.Input, F2.Output, Either.Either<Either.Either<F0.Failure, F1.Failure>, F2.Failure>> where F0 : NominalFunctionTypes.AsyncThrowingFunction, F1 : NominalFunctionTypes.AsyncThrowingFunction, F2 : NominalFunctionTypes.AsyncThrowingFunction, F0.Output == F1.Input, F1.Output == F2.Input {
+	pipe(pipe(f0, f1), f2)
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1, F2>(_ f0: F0, _ f1: F1, _ f2: F2) -> NominalFunctionTypes.AsyncThrowingFunc<F0.Input, F2.Output, F2.Failure> where F0 : NominalFunctionTypes.AsyncThrowingFunction, F1 : NominalFunctionTypes.AsyncThrowingFunction, F2 : NominalFunctionTypes.AsyncThrowingFunction, F0.Failure == F1.Failure, F0.Output == F1.Input, F1.Failure == F2.Failure, F1.Output == F2.Input {
+	pipe(pipe(f0, f1), f2)
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1, F2, F3>(_ f0: F0, _ f1: F1, _ f2: F2, _ f3: F3) -> NominalFunctionTypes.AsyncThrowingFunc<F0.Input, F3.Output, Either.Either<Either.Either<F0.Failure, F1.Failure>, Either.Either<F2.Failure, F3.Failure>>> where F0 : NominalFunctionTypes.AsyncThrowingFunction, F1 : NominalFunctionTypes.AsyncThrowingFunction, F2 : NominalFunctionTypes.AsyncThrowingFunction, F3 : NominalFunctionTypes.AsyncThrowingFunction, F0.Output == F1.Input, F1.Output == F2.Input, F2.Output == F3.Input {
+	pipe(pipe(f0, f1), pipe(f2, f3))
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1, F2, F3>(_ f0: F0, _ f1: F1, _ f2: F2, _ f3: F3) -> NominalFunctionTypes.AsyncThrowingFunc<F0.Input, F3.Output, F3.Failure> where F0 : NominalFunctionTypes.AsyncThrowingFunction, F1 : NominalFunctionTypes.AsyncThrowingFunction, F2 : NominalFunctionTypes.AsyncThrowingFunction, F3 : NominalFunctionTypes.AsyncThrowingFunction, F0.Failure == F1.Failure, F0.Output == F1.Input, F1.Failure == F2.Failure, F1.Output == F2.Input, F2.Failure == F3.Failure, F2.Output == F3.Input {
+	pipe(pipe(f0, f1), pipe(f2, f3))
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1>(_ f0: F0, _ f1: F1) -> NominalFunctionTypes.SyncThrowingFunc<F0.Input, F1.Output, Either.Either<F0.Failure, F1.Failure>> where F0 : NominalFunctionTypes.SyncThrowingFunction, F1 : NominalFunctionTypes.SyncThrowingFunction, F0.Output == F1.Input {
+	SyncThrowingFunc { (input: F0.Input) throws(Either<F0.Failure, F1.Failure>) -> F1.Output in
+		do {
+			let partialResult = try f0.run(with: input)
+			do {
+				return try f1.run(with: partialResult)
+			} catch {
+				throw Either<F0.Failure, F1.Failure>.right(error as! F1.Failure)
+			}
+		} catch {
+			throw Either<F0.Failure, F1.Failure>.left(error as! F0.Failure)
+		}
+	}
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1>(_ f0: F0, _ f1: F1) -> NominalFunctionTypes.SyncThrowingFunc<F0.Input, F1.Output, F1.Failure> where F0 : NominalFunctionTypes.SyncThrowingFunction, F1 : NominalFunctionTypes.SyncThrowingFunction, F0.Failure == F1.Failure, F0.Output == F1.Input {
+	SyncThrowingFunc { (input: F0.Input) throws(F0.Failure) -> F1.Output in
+		do {
+			let partialResult = try f0.run(with: input)
+			do {
+				return try f1.run(with: partialResult)
+			} catch {
+				throw error as! F1.Failure
+			}
+		} catch {
+			throw error as! F0.Failure
+		}
+	}
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1, F2>(_ f0: F0, _ f1: F1, _ f2: F2) -> NominalFunctionTypes.SyncThrowingFunc<F0.Input, F2.Output, Either.Either<Either.Either<F0.Failure, F1.Failure>, F2.Failure>> where F0 : NominalFunctionTypes.SyncThrowingFunction, F1 : NominalFunctionTypes.SyncThrowingFunction, F2 : NominalFunctionTypes.SyncThrowingFunction, F0.Output == F1.Input, F1.Output == F2.Input {
+	pipe(pipe(f0, f1), f2)
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1, F2>(_ f0: F0, _ f1: F1, _ f2: F2) -> NominalFunctionTypes.SyncThrowingFunc<F0.Input, F2.Output, F2.Failure> where F0 : NominalFunctionTypes.SyncThrowingFunction, F1 : NominalFunctionTypes.SyncThrowingFunction, F2 : NominalFunctionTypes.SyncThrowingFunction, F0.Failure == F1.Failure, F0.Output == F1.Input, F1.Failure == F2.Failure, F1.Output == F2.Input {
+	pipe(pipe(f0, f1), f2)
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1, F2, F3>(_ f0: F0, _ f1: F1, _ f2: F2, _ f3: F3) -> NominalFunctionTypes.SyncThrowingFunc<F0.Input, F3.Output, Either.Either<Either.Either<F0.Failure, F1.Failure>, Either.Either<F2.Failure, F3.Failure>>> where F0 : NominalFunctionTypes.SyncThrowingFunction, F1 : NominalFunctionTypes.SyncThrowingFunction, F2 : NominalFunctionTypes.SyncThrowingFunction, F3 : NominalFunctionTypes.SyncThrowingFunction, F0.Output == F1.Input, F1.Output == F2.Input, F2.Output == F3.Input {
+	pipe(pipe(f0, f1), pipe(f2, f3))
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1, F2, F3>(_ f0: F0, _ f1: F1, _ f2: F2, _ f3: F3) -> NominalFunctionTypes.SyncThrowingFunc<F0.Input, F3.Output, F3.Failure> where F0 : NominalFunctionTypes.SyncThrowingFunction, F1 : NominalFunctionTypes.SyncThrowingFunction, F2 : NominalFunctionTypes.SyncThrowingFunction, F3 : NominalFunctionTypes.SyncThrowingFunction, F0.Failure == F1.Failure, F0.Output == F1.Input, F1.Failure == F2.Failure, F1.Output == F2.Input, F2.Failure == F3.Failure, F2.Output == F3.Input {
+	pipe(pipe(f0, f1), pipe(f2, f3))
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1>(_ f0: F0, _ f1: F1) -> NominalFunctionTypes.AsyncFunc<F0.Input, F1.Output> where F0 : NominalFunctionTypes.AsyncFunction, F1 : NominalFunctionTypes.AsyncFunction, F0.Output == F1.Input {
+	AsyncFunc { (input: F0.Input) async -> F1.Output in
+		await f1.run(with: f0.run(with: input))
+	}
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1, F2>(_ f0: F0, _ f1: F1, _ f2: F2) -> NominalFunctionTypes.AsyncFunc<F0.Input, F2.Output> where F0 : NominalFunctionTypes.AsyncFunction, F1 : NominalFunctionTypes.AsyncFunction, F2 : NominalFunctionTypes.AsyncFunction, F0.Output == F1.Input, F1.Output == F2.Input {
+	AsyncFunc { (input: F0.Input) async -> F2.Output in
+		await f2.run(with: f1.run(with: f0.run(with: input)))
+	}
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1, F2, F3>(_ f0: F0, _ f1: F1, _ f2: F2, _ f3: F3) -> NominalFunctionTypes.AsyncFunc<F0.Input, F3.Output> where F0 : NominalFunctionTypes.AsyncFunction, F1 : NominalFunctionTypes.AsyncFunction, F2 : NominalFunctionTypes.AsyncFunction, F3 : NominalFunctionTypes.AsyncFunction, F0.Output == F1.Input, F1.Output == F2.Input, F2.Output == F3.Input {
+	AsyncFunc { (input: F0.Input) async -> F3.Output in
+		await f3.run(with: f2.run(with: f1.run(with: f0.run(with: input))))
+	}
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1>(_ f0: F0, _ f1: F1) -> NominalFunctionTypes.SyncFunc<F0.Input, F1.Output> where F0 : NominalFunctionTypes.SyncFunction, F1 : NominalFunctionTypes.SyncFunction, F0.Output == F1.Input {
+	SyncFunc { (input: F0.Input) -> F1.Output in
+		f1.run(with: f0.run(with: input))
+	}
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1, F2>(_ f0: F0, _ f1: F1, _ f2: F2) -> NominalFunctionTypes.SyncFunc<F0.Input, F2.Output> where F0 : NominalFunctionTypes.SyncFunction, F1 : NominalFunctionTypes.SyncFunction, F2 : NominalFunctionTypes.SyncFunction, F0.Output == F1.Input, F1.Output == F2.Input {
+	SyncFunc { (input: F0.Input) -> F2.Output in
+		f2.run(with: f1.run(with: f0.run(with: input)))
+	}
+}
+@_disfavoredOverload @inlinable public func pipe<F0, F1, F2, F3>(_ f0: F0, _ f1: F1, _ f2: F2, _ f3: F3) -> NominalFunctionTypes.SyncFunc<F0.Input, F3.Output> where F0 : NominalFunctionTypes.SyncFunction, F1 : NominalFunctionTypes.SyncFunction, F2 : NominalFunctionTypes.SyncFunction, F3 : NominalFunctionTypes.SyncFunction, F0.Output == F1.Input, F1.Output == F2.Input, F2.Output == F3.Input {
+	SyncFunc { (input: F0.Input) -> F3.Output in
+		f3.run(with: f2.run(with: f1.run(with: f0.run(with: input))))
+	}
+}
