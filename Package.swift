@@ -166,6 +166,12 @@ let package = Package(
 			],
 			path: "Tests/NominalFunctionTypesCompositionTests/Functions"
 		),
+		.testTarget(
+			name: "TuplesTests",
+			dependencies: [
+				.target(name: "_Tuples"),
+			]
+		),
 	],
 	swiftLanguageModes: [.v6]
 )
