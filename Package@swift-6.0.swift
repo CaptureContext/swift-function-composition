@@ -41,7 +41,7 @@ let package = Package(
 	dependencies: [
 		.package(
 			url: "https://github.com/pointfreeco/swift-concurrency-extras.git",
-			from: "1.3.2"
+			from: "1.4.1"
 		),
 	],
 	targets: [
